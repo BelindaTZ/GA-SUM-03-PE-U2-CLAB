@@ -1,2 +1,11 @@
 \subsection{Objetivo e hipótesis B3}
-\pendiente{Nixon Piguave Montaño}{Formular objetivo e hipótesis sobre latencia, rendimiento o errores antes de medir.}
+Comparar una y tres réplicas del microservicio de Reservas y Agenda mediante
+el mismo balanceador y un endpoint de lectura protegido por JWT. Se medirán
+latencia media, percentil 95, rendimiento y porcentaje de errores.
+
+Antes de medir se plantea que, con tres réplicas, la mediana del rendimiento
+de las tres repeticiones aumentará al menos un 20\,\% y la mediana del
+percentil 95 disminuirá al menos un 10\,\%, respecto de una réplica. Además,
+el porcentaje de errores deberá mantenerse en 1\,\% o menos en cada ejecución.
+Estos umbrales son una hipótesis por contrastar, no resultados observados.
+Compartir procesador, memoria y base de datos puede limitar la mejora.

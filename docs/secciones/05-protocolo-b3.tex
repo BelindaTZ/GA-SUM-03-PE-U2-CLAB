@@ -1,2 +1,38 @@
 \subsection{Protocolo B3}
-\pendiente{Nixon Piguave Montaño}{Describir 1 y 3 réplicas, 500 solicitudes, 20 clientes, JWT, calentamiento y mínimo 3 repeticiones.}
+Se realizarán tres repeticiones por condición, en orden alternado:
+1--3, 1--3 y 1--3 réplicas. Se verificará la salud de las instancias tras
+cada cambio y se esperarán 15 segundos entre ejecuciones, además del tiempo
+necesario para estabilizar el despliegue.
+
+Cada ejecución tendrá 20 solicitudes secuenciales de calentamiento,
+excluidas de las métricas, y 500 solicitudes medidas con un grupo de
+20 clientes concurrentes. Cada cliente esperará su respuesta antes de
+iniciar otra solicitud; la concurrencia disminuirá al finalizar el lote.
+Se empleará el mismo GET, recurso, JWT válido, equipo y configuración.
+Se mantendrá un tiempo límite de socket de 10 segundos y no se
+reintentarán las solicitudes desde el generador de carga.
+
+El script \texttt{experimentos/b3/carga.py}, ejecutado con Python 3.11 o
+superior, registrará una fila CSV por solicitud: identificador, tiempo UTC,
+escenario, repetición, estado HTTP, latencia, bytes, éxito, error, instancia
+de destino y commit integrado. El token no se guardará. Se conservarán
+los archivos originales y sus hashes SHA-256 en directorios independientes.
+
+La latencia comprenderá el intento HTTP hasta leer el cuerpo completo o
+detectar un fallo, sin incluir la espera en la cola del cliente. La media
+y el p95 incluirán las solicitudes fallidas; el p95 será el valor ordenado
+en la posición $\lceil 0.95n \rceil$. El rendimiento será el número de
+solicitudes completadas entre el tiempo total del lote. Se contará como
+error un estado distinto de 200 o un fallo de transporte o lectura.
+
+La cabecera \texttt{X-B3-Upstream}, o su equivalente configurado, permitirá
+contrastar con los registros del balanceador que las tres instancias
+recibieron solicitudes. El argumento de réplicas del script solo identifica
+la condición y no verifica el escalado. Se documentarán los reintentos y
+cualquier limitación de solicitudes del proxy.
+
+Antes de medir se registrarán commit, SO, CPU, RAM, memoria asignada a
+Docker, versiones y límites de recursos. Las tablas y figuras se generarán
+desde los CSV. Se compararán las medianas de las métricas por ejecución,
+su variabilidad y los errores. Las pruebas técnicas del script no se
+utilizarán como resultados del sistema integrado.
