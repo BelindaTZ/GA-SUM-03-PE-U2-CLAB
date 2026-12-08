@@ -1,0 +1,28 @@
+# Secretos locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+# Java
+**/target/
+.idea/
+.vscode/
+*.iml
+# Python
+__pycache__/
+.venv/
+# LaTeX (conservar PDF final)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

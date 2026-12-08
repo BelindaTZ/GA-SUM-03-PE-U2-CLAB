@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor,graphicx,booktabs,tabularx,csquotes}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\usepackage[hidelinks]{hyperref}
+\addbibresource{referencias.bib}
+\addbibresource{bibliografia/belinda.bib}
+\addbibresource{bibliografia/juliana.bib}
+\addbibresource{bibliografia/humberto.bib}
+\addbibresource{bibliografia/nixon.bib}
+\newcommand{\pendiente}[2]{\textcolor{red}{\textbf{PENDIENTE -- #1:} #2}}
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large Universidad Técnica Estatal de Quevedo\par}
+\vspace{1cm}
+{\large Ingeniería de Software -- Aplicaciones Distribuidas\par}
+\vfill
+{\LARGE\bfseries GA-SUM-03 / PE-U2\par}
+\vspace{0.4cm}
+{\Large Contenerización y despliegue de microservicios\par}
+\vspace{0.4cm}
+{\large CLAB -- Reservas y Agenda\par}
+\vfill
+\begin{tabular}{l}
+TOAQUIZA ZAMBRANO BELINDA BETZABETH -- Implementación\\
+EMANUEL PINO JULIANA ROMINA -- Dockerfile y B1\\
+HERRERA BARCO HUMBERTO ALDAIR -- Compose y B2\\
+PIGUAVE MONTAÑO NIXON ANTONIO -- Balanceo y B3
+\end{tabular}
+\vfill
+\pendiente{Belinda}{Confirmar fecha de entrega y URL completa del nuevo repositorio.}\\[0.4cm]
+Semana 7: 7--13 de diciembre de 2026
+\end{titlepage}
+\section{Contexto}
+\input{secciones/01-contexto}
+\section{Objetivos e hipótesis}
+\input{secciones/02-hipotesis-b1}
+\input{secciones/02-hipotesis-b2}
+\input{secciones/02-hipotesis-b3}
+\section{Arquitectura desplegada}
+\input{secciones/03-arquitectura}
+\section{Implementación}
+\input{secciones/04-implementacion-api}
+\input{secciones/04-dockerfile}
+\input{secciones/04-compose}
+\section{Protocolo experimental}
+\input{secciones/05-entorno}
+\input{secciones/05-protocolo-b1}
+\input{secciones/05-protocolo-b2}
+\input{secciones/05-protocolo-b3}
+\section{Resultados}
+\input{secciones/06-b1}
+\input{secciones/06-b2}
+\input{secciones/06-b3}
+\section{Discusión y conceptos de la unidad}
+\input{secciones/07-discusion-b1}
+\input{secciones/07-discusion-b2}
+\input{secciones/07-discusion-b3}
+\input{secciones/07-conceptos-unidad}
+\section{Conclusiones}
+\input{secciones/08-conclusiones-b1}
+\input{secciones/08-conclusiones-b2}
+\input{secciones/08-conclusiones-b3}
+\input{secciones/09-aportes}
+\input{secciones/10-uso-ia}
+\section{Referencias}
+\pendiente{Todos}{Incorporar al menos seis referencias de los últimos cinco años, tres artículos indexados con DOI verificable. Citar en el texto y retirar este marcador al completar.}
+\printbibliography[heading=none]
+\end{document}
