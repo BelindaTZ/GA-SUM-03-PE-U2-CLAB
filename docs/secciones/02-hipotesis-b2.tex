@@ -1,2 +1,43 @@
+```latex
 \subsection{Objetivo e hipótesis B2}
-\pendiente{Humberto Herrera Barco}{Formular objetivo e hipótesis medible antes de ejecutar las cinco repeticiones.}
+
+Evaluar el comportamiento del sistema ante dos situaciones de fallo: la
+interrupción de la base de datos de Reservas y la terminación forzada del
+proceso Java del microservicio. Durante las pruebas se registrarán las
+respuestas de la API, los cambios en el estado de salud del contenedor
+y el tiempo de recuperación. Cada escenario se ejecutará cinco veces
+para comprobar si los resultados se mantienen entre las distintas
+repeticiones.
+
+A partir de la configuración actual del sistema, se plantean las
+siguientes hipótesis:
+
+\begin{itemize}
+  \item Cuando la base de datos deje de estar disponible, los endpoints
+  de Reservas responderán con el código HTTP 503 y el código de error
+  \texttt{DEPENDENCIA\_NO\_DISPONIBLE}. Ninguna solicitud debería
+  obtener una respuesta exitosa (2xx) mientras se mantenga esta
+  condición.
+
+  \item El contenedor de Reservas cambiará al estado
+  \texttt{unhealthy} en un máximo de 20\,s desde que se detenga la
+  base de datos. Este tiempo se estima considerando que el
+  \textit{healthcheck} realiza comprobaciones cada 5\,s y admite
+  hasta tres fallos consecutivos.
+
+  \item Una vez restablecida la base de datos, el servicio recuperará
+  el estado \texttt{healthy} en un máximo de 20\,s desde que la base
+  de datos vuelve a estar saludable, sin necesidad de reiniciar el
+  contenedor. También se comprobará que los datos registrados antes
+  de la interrupción sigan disponibles.
+
+  \item Si se termina de forma forzada el proceso Java del
+  microservicio (por ejemplo, mediante \texttt{kill}), la política
+  \texttt{unless-stopped} debería provocar el reinicio automático del
+  contenedor. Después del reinicio, Reservas deberá volver al estado
+  \texttt{healthy} en un máximo de 30\,s desde que se termina el
+  proceso, en las cinco repeticiones.
+\end{itemize}
+
+Estos valores son hipótesis por contrastar con las mediciones.
+```

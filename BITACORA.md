@@ -24,3 +24,14 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Hipótesis B3](docs/secciones/02-hipotesis-b3.tex) y [protocolo B3 del informe](docs/secciones/05-protocolo-b3.tex).
   - [Informe completo recompilado](docs/main.pdf).
 - Próximo paso: integrar el balanceador con el Compose real y comprobar el funcionamiento con una y tres réplicas antes de ejecutar B3.
+
+## Sesión 2 — Base del Compose e hipótesis B2
+- Fecha y hora: 08/12/2026, 16:55 – 17:35
+- Integrantes presentes: Humberto Herrera Barco.
+- Actividades realizadas:
+  - Revisión del `docker-compose.yml`, `.env.example` y del endpoint `/health` de Reservas del PFC E2 (commit `ac37b8b`) como base del Compose de la práctica.
+  - Preparación local de un borrador del Compose: política `unless-stopped`, Portainer 2.45.4 y healthcheck con 3 reintentos. No se sube hasta integrar el código de Reservas y el Dockerfile.
+  - Redacción de la hipótesis B2 antes de medir.
+- Problemas encontrados y solución: el Compose no puede probarse todavía porque `src/` aún no contiene el código importado; se coordina con Belinda y Juliana.
+- Evidencias o commits relacionados: [Hipótesis B2](docs/secciones/02-hipotesis-b2.tex).
+- Próximo paso: integrar el Compose con el código de Reservas y el Dockerfile, levantar el sistema y preparar el script de B2.
