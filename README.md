@@ -2,16 +2,57 @@
 
 Aplicaciones Distribuidas · Semana 7 (7–13 de diciembre de 2026) · Grupo EHPT. Cierre: 12 de diciembre, 23:59.
 
-Microservicio principal: Reservas y Agenda. Repositorio independiente según la modalidad acordada previamente con el docente; no modifica el PFC original.
+Microservicio principal: Reservas y Agenda.
 
 ## Antecedentes
 - [PFC actualizado (E2)](https://github.com/Danxxx777/clab-pfc-7a)
 - [Diseño de microservicios](https://github.com/JulianaEmanuel/GA-TL-02-FORM-Taller)
 - [Contrato OpenAPI y Postman](https://github.com/JulianaEmanuel/GA-TL-04-FORM-Taller)
-- [Sistema legado](https://github.com/Danxxx777/Clab--Sistema)
+
+La práctica conserva la base tecnológica y las responsabilidades del microservicio de Reservas y Agenda definidas en el PFC, utilizando como contrato de referencia la especificación OpenAPI desarrollada previamente.
+
+Los archivos de Maven Wrapper se recuperan de la revisión `ac37b8b` del PFC, mientras que el contrato OpenAPI y los artefactos Postman corresponden a la revisión `3e6e62f` del taller de diseño del API REST. Se reconoce su procedencia y autoría original.
+
+## Alcance técnico
+
+El despliegue experimental se concentra en el microservicio de Reservas y Agenda, su base de datos PostgreSQL, el monitoreo de contenedores y la infraestructura de balanceo de carga.
+
+Esta delimitación busca reducir el consumo de recursos y facilitar la reproducción de los experimentos. No sustituye la arquitectura completa del PFC.
+
+La implementación se organiza como un proyecto Maven con un único módulo ejecutable. Se conserva Java 25 y Spring Boot 3.5.16, incorporando Spring Data JPA para la persistencia, Spring Security para la autenticación JWT y Spring Boot Actuator para el monitoreo de salud.
+
+La implementación conservará las reglas de negocio,
+las validaciones y los mecanismos de seguridad
+establecidos en el contrato API.
+
+## Compilación y pruebas locales
+
+Requisitos:
+
+- JDK 25.
+- Maven Wrapper 3.9.12, incluido en el repositorio.
+- Conexión a Internet para la descarga inicial de dependencias.
+
+Desde la raíz del repositorio, en Windows:
+
+```powershell
+.\mvnw.cmd clean verify
+```
+
+En Linux:
+
+```bash
+sh ./mvnw clean verify
+```
+
+Las pruebas iniciales utilizan H2 como base de datos temporal. PostgreSQL se utilizará en el despliegue contenerizado.
+
+La compilación permite verificar la construcción del proyecto y ejecutar las pruebas automatizadas disponibles. No sustituye la validación funcional de los endpoints ni los experimentos sobre Docker.
 
 ## Organización
-Consultar [REPARTO.md](REPARTO.md), [BITACORA.md](BITACORA.md) y las indicaciones locales de cada carpeta. Esta es una plantilla inicial, no una implementación ni una evidencia de ejecución. Los archivos técnicos pendientes se incorporan por sus responsables; no se incluyen configuraciones ficticias.
+Consultar [REPARTO.md](REPARTO.md), [BITACORA.md](BITACORA.md) y las indicaciones específicas de cada componente.
+
+El desarrollo se realiza de manera incremental, integrando la implementación del microservicio, la infraestructura de despliegue y los experimentos según las responsabilidades establecidas.
 
 ## Ejecución — Humberto Herrera Barco, con validación de Belinda Toaquiza Zambrano
 Pendiente: documentar requisitos, versiones, preparación local de `.env` a partir de `.env.example`, generación de credenciales de prueba y JWT sin publicar secretos, arranque con `docker compose up --build --wait`, verificación de salud, acceso a Portainer y pruebas Postman. Añadir instrucciones de parada sin borrar volúmenes y comprobación desde clon limpio.

@@ -94,3 +94,26 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Captura de las trece pruebas aprobadas en mi equipo](evidencias/nixon/pruebas-analisis-b3.png).
   - [Protocolo B3](docs/secciones/05-protocolo-b3.tex), [sección de resultados](docs/secciones/06-b3.tex) e [informe recompilado](docs/main.pdf).
 - Próximo paso: integrar el balanceador, ejecutar las seis mediciones de B3 y guardar los CSV y las capturas propias de la ejecución.
+
+## Sesión 6 — Actualización documental y organización del repositorio
+
+- Fecha y hora: 08/12/2026, 20:20 - 21:00.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Actualización del README principal con la base tecnológica, el alcance experimental, la procedencia de los artefactos reutilizados y las instrucciones de compilación.
+  - Documentación de la estructura, configuración y variables de entorno del microservicio de Reservas y Agenda.
+  - Actualización del reparto de responsabilidades y de las condiciones técnicas de integración.
+  - Eliminación de directorios innecesarios y revisión de referencias en los archivos del repositorio.
+  - Redacción del contexto de la práctica experimental y actualización de los datos identificativos de la carátula del informe.
+  - Revisión de la coherencia entre la estructura del repositorio, la implementación inicial y las actividades asignadas al equipo.
+- Problemas encontrados y solución:
+  - Se identificaron instrucciones de la plantilla inicial que no correspondían a la estructura actual del proyecto. Se actualizaron los documentos y se eliminaron los directorios innecesarios.
+- Evidencias o commits relacionados:
+  - [README principal](README.md).
+  - [Reparto de responsabilidades](REPARTO.md).
+  - [Configuración de integración](CONFIGURACION-PENDIENTE.md).
+  - [Documentación del microservicio](src/servicio-reservas/README.md).
+  - [Contexto del informe](docs/secciones/01-contexto.tex).
+  - [Documento principal LaTeX](docs/main.tex).
+  - Commit: `Actualizar documentacion y estructura del entorno experimental`.
+- Próximo paso: implementar las operaciones REST de Reservas y Agenda, la persistencia en PostgreSQL, la autenticación JWT y las pruebas funcionales.

@@ -8,17 +8,20 @@
 | PIGUAVE MONTAÑO NIXON ANTONIO | Balanceo y B3 | Nginx/Gateway, escalado, carga, scripts, CSV, análisis B3, conceptos y enlace del video |
 
 ## Belinda
-- Importar código vigente de E2 con procedencia (commit de origen, licencia/permiso y autores); conservar Maven Wrapper y módulos necesarios. No modificar repositorios originales.
-- Importar contrato y colección del taller; adaptar POST `/api/v1/reservas`, GET `/api/v1/reservas/{id}`, PATCH `/api/v1/reservas/{id}`; listado opcional. Respetar esquemas, estados, errores, JWT, persistencia y transacciones. Coordinar con Humberto las variables y salud de BD; con Nixon el endpoint de lectura.
-- Postman: éxito de las tres operaciones, sin token (401), validación automática de estados y estructura; cubrir errores relevantes. Preparar datos de prueba y mecanismo de obtención de JWT local.
-- Documentar contexto, trazabilidad API, aportar una referencia reciente y evidencias propias.
+- Adaptar la base tecnológica de E2 al microservicio de Reservas y Agenda, conservando Java, Spring Boot y Maven Wrapper. Registrar la procedencia de los artefactos reutilizados en el README.
+- Implementar POST `/api/v1/reservas`, GET `/api/v1/reservas/{id}` y PATCH `/api/v1/reservas/{id}` conforme al contrato OpenAPI. Considerar el listado de reservas como operación complementaria.
+- Implementar la persistencia, las transacciones, la autenticación JWT, las validaciones y el manejo de errores.
+- Configurar las propiedades de la aplicación mediante variables de entorno y proporcionar el endpoint de salud. Coordinar su integración con Juliana y Humberto.
+- Actualizar la colección Postman con pruebas funcionales, validación automática de códigos HTTP y estructuras JSON, incluyendo solicitudes sin token.
+- Documentar el contexto, las decisiones de implementación y la correspondencia con el contrato API. Incorporar referencias bibliográficas y evidencias propias.
+- Mantener actualizadas las instrucciones técnicas del microservicio y registrar los aportes individuales en la bitácora.
 
 ## Juliana
 - Dockerfile multietapa y equivalente de etapa única, versiones fijas oficiales, usuario no root, dependencias antes de fuentes, caché, healthcheck, exclusiones efectivas según contexto Docker.
 - B1: comparar tamaño, build sin caché y con caché tras cambio de una línea, arranque saludable; mínimo 3 repeticiones por condición; mismas condiciones y código equivalente. Scripts, CSV, tablas y figuras generadas, hipótesis previa, protocolo, discusión y conclusión. Dos referencias, al menos una indexada con DOI.
 
 ## Humberto
-- Compose: Reservas, PostgreSQL persistente, Portainer, redes, arranque condicionado a BD saludable y reinicio automático; conservar Identidad/Laboratorios/Gateway si son necesarios. `.env.example` sin secretos reales. Coordinar healthcheck que refleje caída de BD y códigos de error con Belinda y Juliana.
+- Compose: desplegar Reservas y Agenda, PostgreSQL con almacenamiento persistente y Portainer. Configurar redes, arranque condicionado a la salud de la base de datos y política de reinicio automático. Preparar `.env.example` según las variables definidas por el microservicio. Coordinar el healthcheck con Belinda y Juliana, y la integración del balanceador con Nixon.
 - B2: cinco repeticiones; detener BD, registrar API y salud, restaurar; provocar fallo del proceso del microservicio y medir recuperación automática. Distinguir fallo de `docker stop` administrativo; no simular recuperación manual como automática.
 - Diagrama editable y exportación, explicación Compose, scripts, CSV, análisis B2. Dos referencias, al menos una indexada con DOI. Compilar informe final y revisar integridad de CSV con el equipo.
 
