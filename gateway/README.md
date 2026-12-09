@@ -1,5 +1,9 @@
-# gateway
+# Gateway
 
-**Responsable:** Belinda Toaquiza Zambrano (base), Nixon Piguave Montaño (adaptación).
+**Responsable:** Nixon Piguave Montaño.
 
-Importar Gateway de E2 si aplica. Nixon verifica balanceo, limitador de solicitudes y compatibilidad con réplicas.
+Evaluar la estrategia de balanceo de carga para el microservicio
+de Reservas y Agenda, utilizando un API Gateway o Nginx.
+
+Coordinar la integración con Docker Compose y verificar
+la distribución de solicitudes entre las réplicas.
