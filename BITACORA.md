@@ -35,3 +35,25 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
 - Problemas encontrados y solución: el Compose no puede probarse todavía porque `src/` aún no contiene el código importado; se coordina con Belinda y Juliana.
 - Evidencias o commits relacionados: [Hipótesis B2](docs/secciones/02-hipotesis-b2.tex).
 - Próximo paso: integrar el Compose con el código de Reservas y el Dockerfile, levantar el sistema y preparar el script de B2.
+
+## Sesión 3 — Configuración de la base técnica del microservicio
+
+- Fecha y hora: 08/12/2026, 18:20 - 19:40.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Revisión de la base tecnológica del PFC E2.
+  - Configuración del proyecto Maven con Java 25 y Spring Boot 3.5.16.
+  - Reutilización de Maven Wrapper 3.9.12.
+  - Creación de la estructura inicial del microservicio de Reservas y Agenda.
+  - Configuración de las dependencias de persistencia, seguridad y monitoreo.
+  - Configuración de las propiedades de la aplicación mediante variables de entorno.
+  - Implementación de la configuración inicial de seguridad para permitir el acceso al endpoint de salud y restringir las demás rutas.
+  - Ejecución de pruebas automatizadas con H2 y compilación exitosa mediante Maven.
+- Problemas encontrados y solución:
+  - Se verificó la compatibilidad de las versiones de Java y Maven con el proyecto.
+  - Se configuró el acceso sin autenticación al endpoint `/health` para facilitar la posterior integración con la infraestructura de contenedores.
+- Evidencias o commits relacionados:
+  - [Configuración Maven](pom.xml).
+  - [Código fuente y pruebas](src/servicio-reservas/src/).
+  - Commit: `Configurar base Maven y seguridad inicial de Reservas`.
+- Próximo paso: incorporar el contrato OpenAPI y los artefactos Postman de referencia.
