@@ -57,3 +57,23 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Código fuente y pruebas](src/servicio-reservas/src/).
   - Commit: `Configurar base Maven y seguridad inicial de Reservas`.
 - Próximo paso: incorporar el contrato OpenAPI y los artefactos Postman de referencia.
+
+## Sesión 4 — Incorporación del contrato API REST
+
+- Fecha y hora: 08/12/2026, 19:40 - 20:20.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Recuperación de la especificación OpenAPI y los artefactos Postman desarrollados previamente para CLAB.
+  - Incorporación del contrato API, la colección de solicitudes y el entorno de Postman al repositorio.
+  - Identificación de las tres operaciones principales: creación, consulta y cancelación de reservas.
+  - Revisión de las rutas, esquemas, códigos de estado HTTP y requisitos de autenticación establecidos en el contrato.
+  - Actualización de la documentación del directorio API y de las indicaciones para las pruebas posteriores.
+- Problemas encontrados y solución:
+  - Se identificaron diferencias entre las operaciones del código de E2 y el contrato OpenAPI. Se estableció este último como referencia para la implementación de los endpoints.
+- Evidencias o commits relacionados:
+  - [Especificación OpenAPI](docs/api/openapi.yaml).
+  - [Colección Postman](docs/api/clab.postman_collection.json).
+  - [Entorno Postman](docs/api/clab.postman_environment.json).
+  - [Documentación del API](docs/api/README.md).
+  - Commit: `Incorporar contrato OpenAPI y artefactos Postman de CLAB`.
+- Próximo paso: actualizar la documentación general y consolidar la estructura del repositorio para la integración del microservicio.

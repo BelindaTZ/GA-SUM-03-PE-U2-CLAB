@@ -1,0 +1,1726 @@
+{
+  "info": {
+    "_postman_id": "ca2575a0-e739-4779-aed8-d24f1a14570a",
+    "name": "CLAB - Reservas y Agenda",
+    "description": "Reservas y Agenda de CLAB. baseUrl corresponde al origen del servidor, sin /api/v1. Los parámetros, cuerpos y ejemplos de las cinco operaciones coinciden con OpenAPI.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Crear reserva",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "reservas"
+          ]
+        },
+        "description": "Obtiene el usuario del JWT y requiere que la hora de fin sea posterior a la de inicio.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idLaboratorio\": 3,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 - Reserva creada.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
+            },
+            "description": "Obtiene el usuario del JWT y requiere que la hora de fin sea posterior a la de inicio.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLaboratorio\": 3,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"idReserva\": 281,\n  \"idLaboratorio\": 3,\n  \"idUsuario\": 42,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\",\n  \"estado\": \"CONFIRMADA\"\n}"
+        },
+        {
+          "name": "400 - Los campos o parámetros enviados son inválidos.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
+            },
+            "description": "Obtiene el usuario del JWT y requiere que la hora de fin sea posterior a la de inicio.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLaboratorio\": 3,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los datos enviados no son válidos.\",\n  \"correlacionId\": \"clab-400-001\",\n  \"detalles\": [\n    {\n      \"campo\": \"horaFin\",\n      \"motivo\": \"Debe ser posterior a horaInicio.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 - El token está ausente, es inválido o expiró.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
+            },
+            "description": "Obtiene el usuario del JWT y requiere que la hora de fin sea posterior a la de inicio.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLaboratorio\": 3,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token de sesión válido.\",\n  \"correlacionId\": \"clab-401-001\"\n}"
+        },
+        {
+          "name": "404 - El laboratorio indicado no existe.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
+            },
+            "description": "Obtiene el usuario del JWT y requiere que la hora de fin sea posterior a la de inicio.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLaboratorio\": 3,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"LABORATORIO_NO_ENCONTRADO\",\n  \"mensaje\": \"El laboratorio solicitado no existe.\",\n  \"correlacionId\": \"clab-404-281\"\n}"
+        },
+        {
+          "name": "500 - Ocurrió un fallo inesperado del servicio.",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ]
+            },
+            "description": "Obtiene el usuario del JWT y requiere que la hora de fin sea posterior a la de inicio.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLaboratorio\": 3,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado.\",\n  \"correlacionId\": \"clab-500-001\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Listar reservas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/reservas?page=1&size=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "reservas"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Si no hay reservas para la página solicitada, devuelve una lista vacía."
+      },
+      "response": [
+        {
+          "name": "200 - Página de reservas.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas?page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Si no hay reservas para la página solicitada, devuelve una lista vacía."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"page\": 1,\n  \"size\": 10,\n  \"total\": 1,\n  \"items\": [\n    {\n      \"idReserva\": 281,\n      \"idLaboratorio\": 3,\n      \"idUsuario\": 42,\n      \"fechaReserva\": \"2026-12-08\",\n      \"horaInicio\": \"09:00\",\n      \"horaFin\": \"11:00\",\n      \"motivo\": \"Práctica de redes del séptimo semestre.\",\n      \"estado\": \"CONFIRMADA\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "400 - Los campos o parámetros enviados son inválidos.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas?page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Si no hay reservas para la página solicitada, devuelve una lista vacía."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los datos enviados no son válidos.\",\n  \"correlacionId\": \"clab-400-001\",\n  \"detalles\": [\n    {\n      \"campo\": \"horaFin\",\n      \"motivo\": \"Debe ser posterior a horaInicio.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 - El token está ausente, es inválido o expiró.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas?page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Si no hay reservas para la página solicitada, devuelve una lista vacía."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token de sesión válido.\",\n  \"correlacionId\": \"clab-401-001\"\n}"
+        },
+        {
+          "name": "500 - Ocurrió un fallo inesperado del servicio.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas?page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Si no hay reservas para la página solicitada, devuelve una lista vacía."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado.\",\n  \"correlacionId\": \"clab-500-001\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Consultar reserva por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "reservas",
+            "{{reservaId}}"
+          ]
+        },
+        "description": "Devuelve los datos de una reserva existente."
+      },
+      "response": [
+        {
+          "name": "200 - Reserva encontrada.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Devuelve los datos de una reserva existente."
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"idReserva\": 281,\n  \"idLaboratorio\": 3,\n  \"idUsuario\": 42,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\",\n  \"estado\": \"CONFIRMADA\"\n}"
+        },
+        {
+          "name": "400 - Los campos o parámetros enviados son inválidos.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Devuelve los datos de una reserva existente."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los datos enviados no son válidos.\",\n  \"correlacionId\": \"clab-400-001\",\n  \"detalles\": [\n    {\n      \"campo\": \"horaFin\",\n      \"motivo\": \"Debe ser posterior a horaInicio.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 - El token está ausente, es inválido o expiró.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Devuelve los datos de una reserva existente."
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token de sesión válido.\",\n  \"correlacionId\": \"clab-401-001\"\n}"
+        },
+        {
+          "name": "404 - No existe una reserva con el identificador indicado.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Devuelve los datos de una reserva existente."
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"RESERVA_NO_ENCONTRADA\",\n  \"mensaje\": \"La reserva solicitada no existe.\",\n  \"correlacionId\": \"clab-404-001\"\n}"
+        },
+        {
+          "name": "500 - Ocurrió un fallo inesperado del servicio.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Devuelve los datos de una reserva existente."
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado.\",\n  \"correlacionId\": \"clab-500-001\"\n}"
+        },
+        {
+          "name": "503 - Identidad o Laboratorios no responden; la operación no se ejecuta.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Devuelve los datos de una reserva existente."
+          },
+          "status": "Service Unavailable",
+          "code": 503,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"DEPENDENCIA_NO_DISPONIBLE\",\n  \"mensaje\": \"Un servicio requerido no está disponible. Intente más tarde.\",\n  \"correlacionId\": \"clab-503-001\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Consultar disponibilidad",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/disponibilidades?idLaboratorio=3&fecha=2026-12-08&horaInicio=08:00&horaFin=12:00&page=1&size=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "disponibilidades"
+          ],
+          "query": [
+            {
+              "key": "idLaboratorio",
+              "value": "3"
+            },
+            {
+              "key": "fecha",
+              "value": "2026-12-08"
+            },
+            {
+              "key": "horaInicio",
+              "value": "08:00"
+            },
+            {
+              "key": "horaFin",
+              "value": "12:00"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Consulta las franjas horarias de un laboratorio para una fecha e intervalo determinados. Distingue entre franjas libres, reservadas y bloqueadas. La disponibilidad refleja el estado de la agenda al momento de la consulta y no garantiza una confirmación posterior de reserva.\n"
+      },
+      "response": [
+        {
+          "name": "200 - Página de franjas horarias del intervalo consultado, ordenadas por hora de inicio. Si la página no contiene resultados, devuelve una lista vacía.\n",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/disponibilidades?idLaboratorio=3&fecha=2026-12-08&horaInicio=08:00&horaFin=12:00&page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "disponibilidades"
+              ],
+              "query": [
+                {
+                  "key": "idLaboratorio",
+                  "value": "3"
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-12-08"
+                },
+                {
+                  "key": "horaInicio",
+                  "value": "08:00"
+                },
+                {
+                  "key": "horaFin",
+                  "value": "12:00"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Consulta las franjas horarias de un laboratorio para una fecha e intervalo determinados. Distingue entre franjas libres, reservadas y bloqueadas. La disponibilidad refleja el estado de la agenda al momento de la consulta y no garantiza una confirmación posterior de reserva.\n"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"idLaboratorio\": 3,\n  \"fecha\": \"2026-12-08\",\n  \"page\": 1,\n  \"size\": 10,\n  \"total\": 3,\n  \"items\": [\n    {\n      \"horaInicio\": \"08:00\",\n      \"horaFin\": \"09:00\",\n      \"estado\": \"LIBRE\"\n    },\n    {\n      \"horaInicio\": \"09:00\",\n      \"horaFin\": \"11:00\",\n      \"estado\": \"RESERVADA\"\n    },\n    {\n      \"horaInicio\": \"11:00\",\n      \"horaFin\": \"12:00\",\n      \"estado\": \"BLOQUEADA\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "400 - Los campos o parámetros enviados son inválidos.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/disponibilidades?idLaboratorio=3&fecha=2026-12-08&horaInicio=08:00&horaFin=12:00&page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "disponibilidades"
+              ],
+              "query": [
+                {
+                  "key": "idLaboratorio",
+                  "value": "3"
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-12-08"
+                },
+                {
+                  "key": "horaInicio",
+                  "value": "08:00"
+                },
+                {
+                  "key": "horaFin",
+                  "value": "12:00"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Consulta las franjas horarias de un laboratorio para una fecha e intervalo determinados. Distingue entre franjas libres, reservadas y bloqueadas. La disponibilidad refleja el estado de la agenda al momento de la consulta y no garantiza una confirmación posterior de reserva.\n"
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los datos enviados no son válidos.\",\n  \"correlacionId\": \"clab-400-001\",\n  \"detalles\": [\n    {\n      \"campo\": \"horaFin\",\n      \"motivo\": \"Debe ser posterior a horaInicio.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 - El token está ausente, es inválido o expiró.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/disponibilidades?idLaboratorio=3&fecha=2026-12-08&horaInicio=08:00&horaFin=12:00&page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "disponibilidades"
+              ],
+              "query": [
+                {
+                  "key": "idLaboratorio",
+                  "value": "3"
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-12-08"
+                },
+                {
+                  "key": "horaInicio",
+                  "value": "08:00"
+                },
+                {
+                  "key": "horaFin",
+                  "value": "12:00"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Consulta las franjas horarias de un laboratorio para una fecha e intervalo determinados. Distingue entre franjas libres, reservadas y bloqueadas. La disponibilidad refleja el estado de la agenda al momento de la consulta y no garantiza una confirmación posterior de reserva.\n"
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token de sesión válido.\",\n  \"correlacionId\": \"clab-401-001\"\n}"
+        },
+        {
+          "name": "403 - El usuario no tiene permiso para consultar la agenda.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/disponibilidades?idLaboratorio=3&fecha=2026-12-08&horaInicio=08:00&horaFin=12:00&page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "disponibilidades"
+              ],
+              "query": [
+                {
+                  "key": "idLaboratorio",
+                  "value": "3"
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-12-08"
+                },
+                {
+                  "key": "horaInicio",
+                  "value": "08:00"
+                },
+                {
+                  "key": "horaFin",
+                  "value": "12:00"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Consulta las franjas horarias de un laboratorio para una fecha e intervalo determinados. Distingue entre franjas libres, reservadas y bloqueadas. La disponibilidad refleja el estado de la agenda al momento de la consulta y no garantiza una confirmación posterior de reserva.\n"
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ACCESO_DENEGADO\",\n  \"mensaje\": \"No tiene permiso para consultar la disponibilidad.\",\n  \"correlacionId\": \"clab-403-001\"\n}"
+        },
+        {
+          "name": "404 - El laboratorio indicado no existe.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/disponibilidades?idLaboratorio=3&fecha=2026-12-08&horaInicio=08:00&horaFin=12:00&page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "disponibilidades"
+              ],
+              "query": [
+                {
+                  "key": "idLaboratorio",
+                  "value": "3"
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-12-08"
+                },
+                {
+                  "key": "horaInicio",
+                  "value": "08:00"
+                },
+                {
+                  "key": "horaFin",
+                  "value": "12:00"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Consulta las franjas horarias de un laboratorio para una fecha e intervalo determinados. Distingue entre franjas libres, reservadas y bloqueadas. La disponibilidad refleja el estado de la agenda al momento de la consulta y no garantiza una confirmación posterior de reserva.\n"
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"LABORATORIO_NO_ENCONTRADO\",\n  \"mensaje\": \"El laboratorio solicitado no existe.\",\n  \"correlacionId\": \"clab-404-001\"\n}"
+        },
+        {
+          "name": "500 - Ocurrió un fallo inesperado del servicio.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/disponibilidades?idLaboratorio=3&fecha=2026-12-08&horaInicio=08:00&horaFin=12:00&page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "disponibilidades"
+              ],
+              "query": [
+                {
+                  "key": "idLaboratorio",
+                  "value": "3"
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-12-08"
+                },
+                {
+                  "key": "horaInicio",
+                  "value": "08:00"
+                },
+                {
+                  "key": "horaFin",
+                  "value": "12:00"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Consulta las franjas horarias de un laboratorio para una fecha e intervalo determinados. Distingue entre franjas libres, reservadas y bloqueadas. La disponibilidad refleja el estado de la agenda al momento de la consulta y no garantiza una confirmación posterior de reserva.\n"
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado.\",\n  \"correlacionId\": \"clab-500-001\"\n}"
+        },
+        {
+          "name": "503 - Una dependencia necesaria no está disponible.",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/disponibilidades?idLaboratorio=3&fecha=2026-12-08&horaInicio=08:00&horaFin=12:00&page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "disponibilidades"
+              ],
+              "query": [
+                {
+                  "key": "idLaboratorio",
+                  "value": "3"
+                },
+                {
+                  "key": "fecha",
+                  "value": "2026-12-08"
+                },
+                {
+                  "key": "horaInicio",
+                  "value": "08:00"
+                },
+                {
+                  "key": "horaFin",
+                  "value": "12:00"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Consulta las franjas horarias de un laboratorio para una fecha e intervalo determinados. Distingue entre franjas libres, reservadas y bloqueadas. La disponibilidad refleja el estado de la agenda al momento de la consulta y no garantiza una confirmación posterior de reserva.\n"
+          },
+          "status": "Service Unavailable",
+          "code": 503,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"SERVICIO_NO_DISPONIBLE\",\n  \"mensaje\": \"No se pudo completar la consulta de disponibilidad.\",\n  \"correlacionId\": \"clab-503-001\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cancelar reserva",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "reservas",
+            "{{reservaId}}"
+          ]
+        },
+        "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 - Reserva cancelada correctamente.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"idReserva\": 281,\n  \"idLaboratorio\": 3,\n  \"idUsuario\": 42,\n  \"fechaReserva\": \"2026-12-08\",\n  \"horaInicio\": \"09:00\",\n  \"horaFin\": \"11:00\",\n  \"motivo\": \"Práctica de redes del séptimo semestre.\",\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\",\n  \"fechaCancelacion\": \"2026-12-03T15:30:00-05:00\",\n  \"canceladaPor\": 42\n}"
+        },
+        {
+          "name": "400 - Los campos o parámetros enviados son inválidos.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"SOLICITUD_INVALIDA\",\n  \"mensaje\": \"Los datos enviados no son válidos.\",\n  \"correlacionId\": \"clab-400-001\",\n  \"detalles\": [\n    {\n      \"campo\": \"horaFin\",\n      \"motivo\": \"Debe ser posterior a horaInicio.\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 - El token está ausente, es inválido o expiró.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"NO_AUTENTICADO\",\n  \"mensaje\": \"Se requiere un token de sesión válido.\",\n  \"correlacionId\": \"clab-401-001\"\n}"
+        },
+        {
+          "name": "403 - El usuario no tiene permiso para cancelar la reserva o no es su propietario.\n",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ACCESO_DENEGADO\",\n  \"mensaje\": \"No tiene permiso para cancelar esta reserva.\",\n  \"correlacionId\": \"clab-403-281\"\n}"
+        },
+        {
+          "name": "404 - No existe una reserva con el identificador indicado.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"RESERVA_NO_ENCONTRADA\",\n  \"mensaje\": \"La reserva solicitada no existe.\",\n  \"correlacionId\": \"clab-404-001\"\n}"
+        },
+        {
+          "name": "409 - El estado actual de la reserva impide su cancelación.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ESTADO_RESERVA_INVALIDO\",\n  \"mensaje\": \"La reserva no se encuentra pendiente ni confirmada.\",\n  \"correlacionId\": \"clab-409-281\"\n}"
+        },
+        {
+          "name": "500 - Ocurrió un fallo inesperado del servicio.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"ERROR_INTERNO\",\n  \"mensaje\": \"Ocurrió un error inesperado.\",\n  \"correlacionId\": \"clab-500-001\"\n}"
+        },
+        {
+          "name": "503 - No se pudo verificar la autorización con Identidad.",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reservas/{{reservaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "reservas",
+                "{{reservaId}}"
+              ]
+            },
+            "description": "Cancela una reserva propia que se encuentre pendiente o confirmada. Registra el motivo, la fecha y el usuario responsable de la cancelación. El cambio de estado, la liberación de la ocupación correspondiente y el registro de auditoría se realizan en una transacción local. La reserva permanece registrada en el sistema.\n",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\",\n  \"motivoCancelacion\": \"Reprogramación de la práctica de redes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Service Unavailable",
+          "code": 503,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"codigo\": \"SERVICIO_NO_DISPONIBLE\",\n  \"mensaje\": \"No se pudo verificar la autorización del usuario.\",\n  \"correlacionId\": \"clab-503-281\"\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "reservaId",
+      "value": "281",
+      "type": "string"
+    }
+  ]
+}

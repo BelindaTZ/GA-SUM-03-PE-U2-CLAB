@@ -1,0 +1,546 @@
+openapi: 3.0.3
+info:
+  title: CLAB - Reservas y Agenda
+  version: 1.0.0
+  description: API REST para gestionar reservas de laboratorios, consultar la disponibilidad de franjas horarias y cancelar reservas en CLAB.
+servers:
+  - url: /api/v1
+paths:
+  /reservas:
+    get:
+      operationId: listarReservas
+      summary: Listar reservas
+      description: Si no hay reservas para la página solicitada, devuelve una lista vacía.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema: {type: integer, minimum: 1, default: 1}
+          example: 1
+        - name: size
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100, default: 10}
+          example: 10
+      responses:
+        '200':
+          description: Página de reservas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaReservas'
+              example:
+                page: 1
+                size: 10
+                total: 1
+                items:
+                  - &reservaEjemplo
+                    idReserva: 281
+                    idLaboratorio: 3
+                    idUsuario: 42
+                    fechaReserva: '2026-12-08'
+                    horaInicio: '09:00'
+                    horaFin: '11:00'
+                    motivo: Práctica de redes del séptimo semestre.
+                    estado: CONFIRMADA
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+    post:
+      operationId: crearReserva
+      summary: Crear una reserva
+      description: Obtiene el usuario del JWT y requiere que la hora de fin sea posterior a la de inicio.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearReserva'
+            example:
+              idLaboratorio: 3
+              fechaReserva: '2026-12-08'
+              horaInicio: '09:00'
+              horaFin: '11:00'
+              motivo: Práctica de redes del séptimo semestre.
+      responses:
+        '201':
+          description: Reserva creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              example: *reservaEjemplo
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '404':
+          description: El laboratorio indicado no existe.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: LABORATORIO_NO_ENCONTRADO
+                mensaje: El laboratorio solicitado no existe.
+                correlacionId: clab-404-281
+        '409':
+          description: El horario coincide con una reserva o bloqueo vigente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          description: Una dependencia necesaria no está disponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /disponibilidades:
+    get:
+      operationId: consultarDisponibilidad
+      summary: Consultar disponibilidad de un laboratorio
+      description: >
+        Consulta las franjas horarias de un laboratorio para una fecha
+        e intervalo determinados. Distingue entre franjas libres,
+        reservadas y bloqueadas. La disponibilidad refleja el estado
+        de la agenda al momento de la consulta y no garantiza una
+        confirmación posterior de reserva.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: idLaboratorio
+          in: query
+          required: true
+          description: Identificador del laboratorio.
+          schema:
+            type: integer
+            minimum: 1
+          example: 3
+        - name: fecha
+          in: query
+          required: true
+          description: Fecha de consulta de disponibilidad.
+          schema:
+            type: string
+            format: date
+          example: '2026-12-08'
+        - name: horaInicio
+          in: query
+          required: true
+          description: Hora inicial del intervalo en formato HH:mm.
+          schema:
+            type: string
+            pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          example: '08:00'
+        - name: horaFin
+          in: query
+          required: true
+          description: Hora final, posterior a la hora de inicio.
+          schema:
+            type: string
+            pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          example: '12:00'
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          example: 1
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+          example: 10
+      responses:
+        '200':
+          description: >
+            Página de franjas horarias del intervalo consultado,
+            ordenadas por hora de inicio. Si la página no contiene
+            resultados, devuelve una lista vacía.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaDisponibilidad'
+              example:
+                idLaboratorio: 3
+                fecha: '2026-12-08'
+                page: 1
+                size: 10
+                total: 3
+                items:
+                  - horaInicio: '08:00'
+                    horaFin: '09:00'
+                    estado: LIBRE
+                  - horaInicio: '09:00'
+                    horaFin: '11:00'
+                    estado: RESERVADA
+                  - horaInicio: '11:00'
+                    horaFin: '12:00'
+                    estado: BLOQUEADA
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          description: El usuario no tiene permiso para consultar la agenda.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ACCESO_DENEGADO
+                mensaje: No tiene permiso para consultar la disponibilidad.
+                correlacionId: clab-403-001
+        '404':
+          description: El laboratorio indicado no existe.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: LABORATORIO_NO_ENCONTRADO
+                mensaje: El laboratorio solicitado no existe.
+                correlacionId: clab-404-001
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          description: Una dependencia necesaria no está disponible.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SERVICIO_NO_DISPONIBLE
+                mensaje: No se pudo completar la consulta de disponibilidad.
+                correlacionId: clab-503-001
+  /reservas/{id}:
+    get:
+      operationId: consultarReservaPorId
+      summary: Consultar una reserva por ID
+      description: Devuelve los datos de una reserva existente.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdReserva'
+      responses:
+        '200':
+          description: Reserva encontrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reserva'
+              example: *reservaEjemplo
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '404':
+          $ref: '#/components/responses/ReservaNoEncontrada'
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          $ref: '#/components/responses/DependenciaNoDisponible'
+    patch:
+      operationId: cancelarReserva
+      summary: Cancelar una reserva
+      description: >
+        Cancela una reserva propia que se encuentre pendiente o
+        confirmada. Registra el motivo, la fecha y el usuario
+        responsable de la cancelación. El cambio de estado,
+        la liberación de la ocupación correspondiente y el registro
+        de auditoría se realizan en una transacción local. La reserva
+        permanece registrada en el sistema.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdReserva'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelarReserva'
+            example:
+              estado: CANCELADA
+              motivoCancelacion: Reprogramación de la práctica de redes.
+      responses:
+        '200':
+          description: Reserva cancelada correctamente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaCancelada'
+              example:
+                idReserva: 281
+                idLaboratorio: 3
+                idUsuario: 42
+                fechaReserva: '2026-12-08'
+                horaInicio: '09:00'
+                horaFin: '11:00'
+                motivo: Práctica de redes del séptimo semestre.
+                estado: CANCELADA
+                motivoCancelacion: Reprogramación de la práctica de redes.
+                fechaCancelacion: '2026-12-03T15:30:00-05:00'
+                canceladaPor: 42
+        '400':
+          $ref: '#/components/responses/SolicitudInvalida'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          description: >
+            El usuario no tiene permiso para cancelar la reserva
+            o no es su propietario.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ACCESO_DENEGADO
+                mensaje: No tiene permiso para cancelar esta reserva.
+                correlacionId: clab-403-281
+        '404':
+          $ref: '#/components/responses/ReservaNoEncontrada'
+        '409':
+          description: El estado actual de la reserva impide su cancelación.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: ESTADO_RESERVA_INVALIDO
+                mensaje: La reserva no se encuentra pendiente ni confirmada.
+                correlacionId: clab-409-281
+        '500':
+          $ref: '#/components/responses/ErrorInterno'
+        '503':
+          description: No se pudo verificar la autorización con Identidad.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                codigo: SERVICIO_NO_DISPONIBLE
+                mensaje: No se pudo verificar la autorización del usuario.
+                correlacionId: clab-503-281
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    IdReserva:
+      name: id
+      in: path
+      required: true
+      description: Identificador de la reserva.
+      schema: {type: integer, minimum: 1}
+      example: 281
+  responses:
+    SolicitudInvalida:
+      description: Los campos o parámetros enviados son inválidos.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            codigo: SOLICITUD_INVALIDA
+            mensaje: Los datos enviados no son válidos.
+            correlacionId: clab-400-001
+            detalles:
+              - campo: horaFin
+                motivo: Debe ser posterior a horaInicio.
+    NoAutenticado:
+      description: El token está ausente, es inválido o expiró.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            codigo: NO_AUTENTICADO
+            mensaje: Se requiere un token de sesión válido.
+            correlacionId: clab-401-001
+    ErrorInterno:
+      description: Ocurrió un fallo inesperado del servicio.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            codigo: ERROR_INTERNO
+            mensaje: Ocurrió un error inesperado.
+            correlacionId: clab-500-001
+    ReservaNoEncontrada:
+      description: No existe una reserva con el identificador indicado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            codigo: RESERVA_NO_ENCONTRADA
+            mensaje: La reserva solicitada no existe.
+            correlacionId: clab-404-001
+    DependenciaNoDisponible:
+      description: Identidad o Laboratorios no responden; la operación no se ejecuta.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            codigo: DEPENDENCIA_NO_DISPONIBLE
+            mensaje: Un servicio requerido no está disponible. Intente más tarde.
+            correlacionId: clab-503-001
+  schemas:
+    CrearReserva:
+      type: object
+      required: [idLaboratorio, fechaReserva, horaInicio, horaFin, motivo]
+      properties:
+        idLaboratorio: {type: integer, minimum: 1}
+        fechaReserva: {type: string, format: date}
+        horaInicio:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+        horaFin:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+        motivo: {type: string, minLength: 1}
+    Reserva:
+      allOf:
+        - $ref: '#/components/schemas/CrearReserva'
+        - type: object
+          required: [idReserva, idUsuario, estado]
+          properties:
+            idReserva: {type: integer, minimum: 1}
+            idUsuario: {type: integer, minimum: 1}
+            estado:
+              $ref: '#/components/schemas/EstadoReserva'
+    PaginaReservas:
+      type: object
+      required: [page, size, total, items]
+      properties:
+        page: {type: integer, minimum: 1}
+        size: {type: integer, minimum: 1, maximum: 100}
+        total:
+          type: integer
+          minimum: 0
+          description: Número total de reservas visibles antes de paginar.
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reserva'
+    Error:
+      type: object
+      required: [codigo, mensaje, correlacionId]
+      properties:
+        codigo: {type: string}
+        mensaje: {type: string}
+        correlacionId: {type: string}
+        detalles:
+          type: array
+          items:
+            type: object
+            required: [campo, motivo]
+            properties:
+              campo: {type: string}
+              motivo: {type: string}
+    FranjaHoraria:
+      type: object
+      description: Intervalo horario y su estado de ocupación en la agenda.
+      required: [horaInicio, horaFin, estado]
+      properties:
+        horaInicio:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          example: '08:00'
+        horaFin:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          example: '09:00'
+        estado:
+          type: string
+          enum: [LIBRE, RESERVADA, BLOQUEADA]
+          example: LIBRE
+    PaginaDisponibilidad:
+      type: object
+      required: [idLaboratorio, fecha, page, size, total, items]
+      properties:
+        idLaboratorio:
+          type: integer
+          minimum: 1
+          example: 3
+        fecha:
+          type: string
+          format: date
+          example: '2026-12-08'
+        page:
+          type: integer
+          minimum: 1
+          example: 1
+        size:
+          type: integer
+          minimum: 1
+          maximum: 100
+          example: 10
+        total:
+          type: integer
+          minimum: 0
+          description: Número total de franjas antes de paginar.
+          example: 3
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/FranjaHoraria'
+    CancelarReserva:
+      type: object
+      additionalProperties: false
+      required: [estado, motivoCancelacion]
+      properties:
+        estado:
+          type: string
+          enum: [CANCELADA]
+          example: CANCELADA
+        motivoCancelacion:
+          type: string
+          minLength: 1
+          maxLength: 500
+          pattern: '\S'
+          description: Justificación de la cancelación de la reserva.
+          example: Reprogramación de la práctica de redes.
+    ReservaCancelada:
+      allOf:
+        - $ref: '#/components/schemas/Reserva'
+        - type: object
+          required: [motivoCancelacion, fechaCancelacion, canceladaPor]
+          properties:
+            estado:
+              type: string
+              enum: [CANCELADA]
+            motivoCancelacion:
+              type: string
+              minLength: 1
+              maxLength: 500
+              pattern: '\S'
+            fechaCancelacion:
+              type: string
+              format: date-time
+              readOnly: true
+            canceladaPor:
+              type: integer
+              minimum: 1
+              readOnly: true
+    EstadoReserva:
+      type: string
+      description: Estado de la reserva (HU-05).
+      enum: [PENDIENTE, CONFIRMADA, CANCELADA]
