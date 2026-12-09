@@ -1,4 +1,10 @@
 \subsection{Protocolo B3}
+El escalado horizontal se evaluará empíricamente, porque añadir instancias
+no garantiza una mejora proporcional del rendimiento: su efecto depende
+de la carga y de los recursos disponibles \cite{blinowski2022scalability}.
+Esta evidencia motiva comparar las dos condiciones manteniendo constantes
+los parámetros de carga y las condiciones registradas del entorno.
+
 Se realizarán tres repeticiones por condición, en orden alternado:
 1--3, 1--3 y 1--3 réplicas. Se verificará la salud de las instancias tras
 cada cambio y se esperarán 15 segundos entre ejecuciones, además del tiempo
@@ -36,3 +42,21 @@ Docker, versiones y límites de recursos. Las tablas y figuras se generarán
 desde los CSV. Se compararán las medianas de las métricas por ejecución,
 su variabilidad y los errores. Las pruebas técnicas del script no se
 utilizarán como resultados del sistema integrado.
+
+El análisis se ejecutará con \texttt{analysis/b3/analizar.py}. Primero se
+verificarán los hashes SHA-256 y la presencia de una ejecución completa
+por escenario y repetición. También se comprobarán los identificadores
+de solicitudes, los estados HTTP, la identificación de instancias y la
+igualdad de las condiciones registradas entre las seis ejecuciones.
+Las métricas se recalcularán desde los CSV y se contrastarán con los
+resúmenes originales, conservando el tiempo total del lote registrado.
+
+Se calculará la mediana de cada métrica sobre las tres repeticiones, sin
+unir sus latencias. Las figuras mostrarán la mediana,
+las tres observaciones y el rango mínimo--máximo; este rango no se
+interpretará como intervalo de confianza. La hipótesis exigirá aumento
+del rendimiento de al menos 20\,\%, reducción del p95 de al menos
+10\,\% y errores de 1\,\% o menos en cada ejecución. Las tablas y
+figuras se incorporarán al informe únicamente después de analizar los
+datos originales del sistema integrado.
+

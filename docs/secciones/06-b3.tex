@@ -1,2 +1,43 @@
 \subsection{Resultados B3}
-\pendiente{Nixon Piguave Montaño}{Insertar tablas y gráficos generados por script; media, p95, solicitudes por segundo y errores.}
+\IfFileExists{../analysis/b3/resultados/tabla_ejecuciones.tex}{%
+Las siguientes tablas se generan desde los CSV originales mediante
+\texttt{analysis/b3/analizar.py}, después de verificar su integridad y
+la comparabilidad de las seis ejecuciones.
+
+\paragraph{Resultados por ejecución.}
+\input{../analysis/b3/resultados/tabla_ejecuciones.tex}
+
+\paragraph{Comparación por escenario.}
+Se presenta la mediana de cada métrica sobre las tres repeticiones de
+cada escenario.
+\input{../analysis/b3/resultados/tabla_escenarios.tex}
+\input{../analysis/b3/resultados/hipotesis.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../analysis/b3/resultados/latencias.pdf}
+\caption{Latencia media y p95. Barras: medianas; puntos: repeticiones;
+extremos: mínimo y máximo, sin representar intervalos de confianza.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{../analysis/b3/resultados/rendimiento.pdf}
+\caption{Rendimiento por escenario, con las tres repeticiones y su rango.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{../analysis/b3/resultados/errores.pdf}
+\caption{Porcentaje de errores por escenario y umbral del 1\,\% por ejecución.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../analysis/b3/resultados/distribucion.pdf}
+\caption{Distribución por instancia en cada ejecución. La numeración es
+local a cada ejecución; los identificadores constan en el CSV de distribución.}
+\end{figure}
+}{%
+Las mediciones del sistema integrado están pendientes. El análisis está
+preparado para leer las seis ejecuciones originales y generar automáticamente
+tablas, figuras y el contraste numérico de la hipótesis, sin introducir
+resultados manuales.
+}

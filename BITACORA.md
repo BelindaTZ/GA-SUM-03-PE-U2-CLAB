@@ -77,3 +77,20 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Documentación del API](docs/api/README.md).
   - Commit: `Incorporar contrato OpenAPI y artefactos Postman de CLAB`.
 - Próximo paso: actualizar la documentación general y consolidar la estructura del repositorio para la integración del microservicio.
+
+## Sesión 5 — Preparación del análisis B3
+- Fecha y hora: 08/12/2026, registro a las 20:59.
+- Integrantes presentes: Nixon Piguave Montaño.
+- Actividades realizadas:
+  - Preparación del analizador B3 con validación de hashes, seis ejecuciones completas y condiciones comparables.
+  - Generación automática de tablas, cuatro figuras y contraste de la hipótesis desde los CSV originales.
+  - Verificación con trece pruebas aprobadas y comprobación de compatibilidad con el generador de carga mediante un servidor local de prueba; sin mediciones del sistema CLAB.
+  - Comprobación en mi equipo: trece pruebas aprobadas, con usuario, nombre del equipo y fecha/hora visibles en la captura.
+  - Incorporación de un artículo de IEEE Access de 2022 sobre rendimiento y escalabilidad, con DOI y metadatos verificados, citado en el protocolo B3.
+  - Actualización del protocolo, preparación de la incorporación de resultados al informe y recompilación de `docs/main.pdf`.
+- Problemas encontrados y solución: sin problemas en esta etapa.
+- Evidencias o commits relacionados:
+  - [Analizador e instrucciones](analysis/b3/README.md) y [pruebas automáticas](analysis/b3/tests/test_analizar.py).
+  - [Captura de las trece pruebas aprobadas en mi equipo](evidencias/nixon/pruebas-analisis-b3.png).
+  - [Protocolo B3](docs/secciones/05-protocolo-b3.tex), [sección de resultados](docs/secciones/06-b3.tex) e [informe recompilado](docs/main.pdf).
+- Próximo paso: integrar el balanceador, ejecutar las seis mediciones de B3 y guardar los CSV y las capturas propias de la ejecución.
