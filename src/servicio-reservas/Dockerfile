@@ -11,7 +11,7 @@ COPY mvnw pom.xml ./
 COPY .mvn/ .mvn/
 COPY src/servicio-reservas/pom.xml src/servicio-reservas/pom.xml
 
-RUN sh ./mvnw -B -ntp -pl src/servicio-reservas -am dependency:go-offline
+RUN sed -i 's/\r$//' mvnw && sh ./mvnw -B -ntp -pl src/servicio-reservas -am dependency:go-offline
 
 COPY src/servicio-reservas/src/ src/servicio-reservas/src/
 RUN sh ./mvnw -B -ntp -pl src/servicio-reservas -am verify
