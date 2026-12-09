@@ -38,7 +38,7 @@ def main():
     parser.add_argument("--repeticiones", type=int, default=3)
     parser.add_argument(
         "--fuente", type=Path,
-        default=SERVICE / "src/main/java/com/clab/reservas/E2Configuration.java",
+        default=SERVICE / "src/main/java/com/clab/reservas/ReservasApplication.java",
         help="Archivo Java de prueba, relativo a la raíz del repositorio.",
     )
     parser.add_argument("--red", help="Red Docker compartida con PostgreSQL.")
@@ -143,7 +143,7 @@ def measure_startup(options, image):
     container = run(
         "docker", "create", "--network", options.red,
         "--env-file", str(options.archivo_env.resolve()),
-        "--env", "SPRING_PROFILES_ACTIVE=e2", image, capture=True,
+        image, capture=True,
     )
     try:
         start = time.perf_counter()
