@@ -1,4 +1,3 @@
-```latex
 \subsection{Protocolo B2}
 
 Las pruebas se ejecutan con el sistema iniciado mediante
@@ -62,7 +61,7 @@ Se realizan cinco repeticiones del siguiente procedimiento:
     \item Una vez recuperado el servicio, se recopilan el código de
   salida del evento \texttt{die} de \texttt{docker events}, los valores
   de \texttt{State.FinishedAt} y \texttt{State.StartedAt}, así como el
-  nuevo contador de reinicios.giyt 
+  nuevo contador de reinicios.
 \end{enumerate}
 
 Entre una repetición y otra se dejan transcurrir 30\,s, manteniendo
@@ -74,4 +73,3 @@ a la frecuencia con la que se consulta el estado del servicio. Al
 finalizar las pruebas, se conservan los volúmenes de Docker y los
 registros generados se almacenan en \texttt{data/b2/}, siguiendo
 la estructura definida en su archivo README.
-```

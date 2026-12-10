@@ -1,2 +1,23 @@
 \subsection{Relación con conceptos de la unidad}
-\pendiente{Nixon Piguave Montaño}{Explicar transparencias de distribución, contenerización, balanceo y relación entre escalado y disponibilidad.}
+El cliente accede al API mediante una dirección de Nginx. La selección de la
+instancia queda oculta al consumidor: Nginx resuelve dinámicamente el nombre
+del servicio en la red de Docker y distribuye las solicitudes entre las
+réplicas mediante \textit{least connections}. Esta configuración aporta
+transparencia de acceso y de ubicación a nivel HTTP. La imagen contenerizada
+permite ejecutar el mismo servicio en cada réplica, mientras PostgreSQL
+conserva el estado compartido de las reservas.
+
+El escalado horizontal puede aumentar la capacidad de atender solicitudes si
+el servicio puede procesarlas en paralelo y sus dependencias compartidas tienen
+recursos disponibles. El balanceador, la base de datos, la CPU y la memoria del
+equipo siguen imponiendo límites; añadir instancias puede dejar de ayudar o
+reducir el rendimiento \cite{blinowski2022scalability}. Por eso la comparación
+de B3 mide rendimiento, latencia y errores en ambas condiciones.
+
+Distribuir solicitudes entre réplicas puede mantener el servicio ante la caída
+de una instancia solo si el balanceador deja de enviarle peticiones. El chequeo
+de salud configurado para cada contenedor no equivale por sí mismo a una
+garantía de alta disponibilidad. Esta práctica mantiene un solo balanceador y
+una sola base PostgreSQL, por lo que esos componentes siguen siendo puntos
+únicos de fallo. La disponibilidad debe analizarse junto con la recuperación
+ante fallos de B2.

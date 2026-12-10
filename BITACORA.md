@@ -158,29 +158,14 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - Commit: `Implementar modelo de dominio y persistencia de Reservas`.
 - Próximo paso: implementar los DTO, la lógica de negocio, las validaciones, el manejo de errores y las cuatro operaciones REST seleccionadas.
 
-## Sesión 9 — Implementación del API REST y reglas de negocio
-
-- Fecha y hora: 09/12/2026, 21:38 - 22:30.
-- Integrantes presentes: Belinda Toaquiza Zambrano.
+## Sesión 9 — Configuración y comprobación preliminar del balanceador B3
+- Fecha y hora: 09/12/2026, 21:35 – 22:15
+- Integrantes presentes: Nixon Piguave Montaño.
 - Actividades realizadas:
-  - Implementación de los DTO de creación, cancelación, consulta y listado paginado de reservas conforme al contrato OpenAPI.
-  - Incorporación de restricciones de validación para los datos de entrada y rechazo de propiedades JSON desconocidas.
-  - Implementación de excepciones de negocio y manejo centralizado de errores HTTP con identificadores de correlación.
-  - Ampliación del repositorio JPA para consultar y paginar las reservas correspondientes al usuario autenticado.
-  - Implementación de la lógica de negocio para crear, listar, consultar y cancelar reservas.
-  - Aplicación de transacciones y mecanismos de bloqueo para controlar la creación concurrente de reservas.
-  - Implementación del control de propiedad de las reservas, detección de conflictos horarios y registro de cancelaciones.
-  - Implementación del controlador REST con cuatro operaciones del contrato OpenAPI.
-  - Incorporación de 15 pruebas automatizadas de lógica de negocio utilizando los repositorios reales y H2.
-  - Verificación exitosa del proyecto mediante Maven: 25 pruebas ejecutadas, sin fallos, errores ni omisiones.
-- Problemas encontrados y solución:
-  - El contrato no establece completamente las reglas de visibilidad para las operaciones de consulta. Se adoptó una política de acceso restringido a las reservas propias del usuario autenticado.
-  - Se centralizó el tratamiento de excepciones para mantener una estructura uniforme de errores conforme al contrato OpenAPI.
-- Evidencias o commits relacionados:
-  - [DTO del API](src/servicio-reservas/src/main/java/com/clab/reservas/dto/).
-  - [Manejo de excepciones](src/servicio-reservas/src/main/java/com/clab/reservas/exception/).
-  - [Servicio de reservas](src/servicio-reservas/src/main/java/com/clab/reservas/service/ReservaService.java).
-  - [Controlador REST](src/servicio-reservas/src/main/java/com/clab/reservas/controller/ReservaController.java).
-  - [Pruebas de lógica de negocio](src/servicio-reservas/src/test/java/com/clab/reservas/service/ReservaServiceTest.java).
-  - Commit: `Implementar API REST y reglas de negocio de Reservas`.
-- Próximo paso: implementar la autenticación JWT, verificar las respuestas HTTP mediante pruebas automatizadas y comprobar la integración con PostgreSQL y Docker Compose.
+  - Configuración de Nginx y del override de Compose para escalar Reservas sin fijar direcciones por réplica, incorporación del reenvío de `Authorization` y de la cabecera `X-B3-Upstream`.
+  - Redacción de la relación entre transparencia, balanceo, escalado y disponibilidad en el informe.
+  - Comprobación preliminar con una réplica: los servicios quedaron saludables y las 30 solicitudes a `/health` llegaron al único backend.
+  - Comprobación preliminar con tres réplicas: los servicios quedaron saludables y las 90 solicitudes a `/health` se distribuyeron en partes iguales, 30 por backend.
+- Evidencias relacionadas: [inicio de Compose](evidencias/nixon/01-arranque-compose-una-replica.png), [servicios saludables](evidencias/nixon/02-servicios-saludables-una-replica.png), [30 solicitudes con una réplica](evidencias/nixon/03-distribucion-30-solicitudes-una-replica.png), [registros de Nginx](evidencias/nixon/04-registros-nginx-una-replica.png), [90 solicitudes con tres réplicas](evidencias/nixon/05-distribucion-90-solicitudes-tres-replicas.png).
+- Base de la comprobación preliminar: revisión `57ca82c`, el paquete se integró posteriormente sobre el HEAD `478b6d1`, que incorpora el modelo y la persistencia recientes del equipo.
+- Próximo paso: ejecutar las mediciones oficiales de B3 con el GET protegido por JWT cuando esté integrado.
