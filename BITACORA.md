@@ -132,3 +132,28 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - El PID de Java varía entre arranques (7 u 8) y `State.ExitCode` vuelve a 0 tras el reinicio; el script de B2 identificará el PID en cada repetición y leerá el código de salida del evento `die` de `docker events`.
 - Evidencias o commits relacionados: [docker-compose.yml](docker-compose.yml), [.env.example](.env.example), [capturas](evidencias/humberto/), [protocolo B2](docs/secciones/05-protocolo-b2.tex).
 - Próximo paso: preparar el script de B2, ejecutar las cinco repeticiones cuando Reservas tenga sus endpoints y generar los CSV.
+
+## Sesión 8 — Implementación del modelo de dominio y persistencia
+
+- Fecha y hora: 09/12/2026, 19:15 - 21:38.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Revisión del estado actualizado del repositorio y de la infraestructura incorporada por los integrantes del equipo.
+  - Ampliación del alcance de implementación a cuatro operaciones del contrato OpenAPI: creación, listado paginado, consulta individual y cancelación de reservas.
+  - Implementación de las entidades Reserva, Laboratorio y BloqueoHorario, junto con la enumeración de estados de reserva.
+  - Implementación de repositorios Spring Data JPA para la consulta, persistencia, detección de solapamientos y bloqueos horarios vigentes.
+  - Incorporación de mecanismos de bloqueo pesimista y optimista para el control de concurrencia.
+  - Definición del esquema PostgreSQL con restricciones de integridad, claves foráneas e índices.
+  - Incorporación de Flyway para administrar las migraciones del esquema y la inicialización del catálogo sintético de laboratorios.
+  - Separación de las configuraciones de persistencia para PostgreSQL y H2.
+  - Implementación y ejecución de pruebas automatizadas de persistencia.
+- Problemas encontrados y solución:
+  - Se identificó el riesgo de inicialización concurrente del esquema durante el despliegue con múltiples réplicas. Se incorporó Flyway como mecanismo de administración y coordinación de migraciones.
+  - Se presentó un error de compilación debido a la ubicación incorrecta de PersistenciaTest.java. Se trasladó el archivo al directorio de pruebas y se verificó nuevamente la construcción exitosa del proyecto.
+- Evidencias o commits relacionados:
+  - [Modelo de dominio](src/servicio-reservas/src/main/java/com/clab/reservas/model/).
+  - [Repositorios JPA](src/servicio-reservas/src/main/java/com/clab/reservas/repository/).
+  - [Migraciones de base de datos](src/servicio-reservas/src/main/resources/db/migration/).
+  - [Pruebas de persistencia](src/servicio-reservas/src/test/java/com/clab/reservas/repository/PersistenciaTest.java).
+  - Commit: `Implementar modelo de dominio y persistencia de Reservas`.
+- Próximo paso: implementar los DTO, la lógica de negocio, las validaciones, el manejo de errores y las cuatro operaciones REST seleccionadas.
