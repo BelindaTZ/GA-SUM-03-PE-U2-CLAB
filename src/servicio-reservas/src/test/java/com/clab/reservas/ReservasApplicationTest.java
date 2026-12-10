@@ -10,6 +10,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -25,6 +26,7 @@ class ReservasApplicationTest {
 
     @Test
     void healthDisponibleSinAutenticacion() throws Exception {
+
         mockMvc.perform(get("/health"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("UP"));
@@ -32,7 +34,22 @@ class ReservasApplicationTest {
 
     @Test
     void rutasProtegidasSinAutenticacion() throws Exception {
+
         mockMvc.perform(get("/api/v1/reservas"))
-            .andExpect(status().isForbidden());
+
+            .andExpect(status().isUnauthorized())
+
+            .andExpect(header().string(
+                "WWW-Authenticate",
+                "Bearer"
+            ))
+
+            .andExpect(jsonPath("$.codigo")
+                .value("NO_AUTENTICADO"))
+
+            .andExpect(jsonPath("$.mensaje").isNotEmpty())
+
+            .andExpect(jsonPath("$.correlacionId")
+                .isNotEmpty());
     }
 }

@@ -196,3 +196,32 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Pruebas de lógica de negocio](src/servicio-reservas/src/test/java/com/clab/reservas/service/ReservaServiceTest.java).
   - Commit: `Implementar API REST y reglas de negocio de Reservas`.
 - Próximo paso: implementar la autenticación JWT, verificar las respuestas HTTP mediante pruebas automatizadas y comprobar la integración con PostgreSQL y Docker Compose.
+
+## Sesión 11 — Autenticación JWT e integración funcional del microservicio
+
+- Fecha y hora: 09/12/2026, 22:34 - 23:30.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Revisión del estado actualizado del repositorio y de la configuración del balanceador Nginx.
+  - Implementación del decodificador JWT mediante HS256 y validación de firma, emisor, audiencia, expiración e identificador de usuario.
+  - Configuración de Spring Security para proteger las cuatro operaciones REST y normalizar las respuestas de autenticación y autorización.
+  - Incorporación de 18 pruebas HTTP automatizadas utilizando tokens JWT firmados.
+  - Ejecución exitosa de 43 pruebas automatizadas, sin fallos, errores ni omisiones.
+  - Implementación de un script PowerShell para generar tokens de prueba utilizando el secreto local.
+  - Configuración del entorno local mediante variables de entorno excluidas del control de versiones.
+  - Construcción y despliegue del microservicio mediante Docker Compose, PostgreSQL y Nginx.
+  - Verificación de diez casos funcionales HTTP, incluyendo creación, consulta, listado, cancelación, autenticación y autorización.
+  - Comprobación de las migraciones Flyway y del almacenamiento de la reserva cancelada en PostgreSQL.
+  - Recopilación de siete evidencias de integración funcional.
+  - Actualización del README técnico con instrucciones de despliegue, autenticación y preparación de datos para los experimentos.
+- Problemas encontrados y solución:
+  - Los comandos whoami y hostname no estaban disponibles en la terminal utilizada. Se emplearon las variables de entorno de Windows para identificar al usuario y al equipo en las evidencias.
+- Evidencias o commits relacionados:
+  - [Configuración JWT](src/servicio-reservas/src/main/java/com/clab/reservas/security/JwtConfig.java).
+  - [Configuración de seguridad](src/servicio-reservas/src/main/java/com/clab/reservas/SecurityConfig.java).
+  - [Pruebas HTTP y JWT](src/servicio-reservas/src/test/java/com/clab/reservas/controller/ReservaApiTest.java).
+  - [Generador de tokens](scripts/generar-token.ps1).
+  - [Evidencias de integración](evidencias/belinda/).
+  - [Documentación técnica](src/servicio-reservas/README.md).
+  - Commit: `Integrar autenticacion JWT y validar microservicio contenerizado`.
+- Próximo paso: completar la validación mediante Postman, documentar la implementación en el informe técnico y consolidar los aportes individuales.
