@@ -12,6 +12,11 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Collection;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import java.util.Optional;
+
 @Repository
 public interface ReservaRepository
         extends JpaRepository<Reserva, Long> {
@@ -31,5 +36,14 @@ public interface ReservaRepository
         @Param("horaInicio") LocalTime horaInicio,
         @Param("horaFin") LocalTime horaFin,
         @Param("estados") Collection<EstadoReserva> estados
+    );
+    Page<Reserva> findByIdUsuario(
+    Long idUsuario,
+    Pageable pageable
+    );
+
+    Optional<Reserva> findByIdReservaAndIdUsuario(
+        Long idReserva,
+        Long idUsuario
     );
 }
