@@ -117,3 +117,18 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Documento principal LaTeX](docs/main.tex).
   - Commit: `Actualizar documentacion y estructura del entorno experimental`.
 - Próximo paso: implementar las operaciones REST de Reservas y Agenda, la persistencia en PostgreSQL, la autenticación JWT y las pruebas funcionales.
+
+## Sesión 7 — Integración del Compose y prueba piloto de B2
+- Fecha y hora: 09/12/2026, 19:06 – 21:40
+- Integrantes presentes: Humberto Herrera Barco.
+- Actividades realizadas:
+  - Adaptación del Compose a la base actual de Reservas: `db-reservas` con volumen persistente, `reservas` y Portainer 2.45.4, con redes separadas, arranque condicionado a la base saludable y política `unless-stopped`. Se incorporó `.env.example`.
+  - Levantamiento con `docker compose up --build --wait`; los tres contenedores quedaron en ejecución y la base y Reservas en `healthy`. Capturas en `evidencias/humberto/`.
+  - Prueba piloto del escenario 2 de B2: `kill -KILL` sobre el proceso Java con `init: true`; Docker reinició Reservas (contador de reinicios 1) y volvió a `healthy`. No forma parte de las mediciones.
+  - Redacción del protocolo B2.
+- Problemas encontrados y solución:
+  - Reservas tarda unos 44 s en arrancar y el healthcheck lo marcaba `unhealthy` antes de terminar; se amplió `start_period` a 90 s.
+  - Portainer rechazó la creación del administrador con un token de setup vencido; se reinició y se usó el token del arranque actual.
+  - El PID de Java varía entre arranques (7 u 8) y `State.ExitCode` vuelve a 0 tras el reinicio; el script de B2 identificará el PID en cada repetición y leerá el código de salida del evento `die` de `docker events`.
+- Evidencias o commits relacionados: [docker-compose.yml](docker-compose.yml), [.env.example](.env.example), [capturas](evidencias/humberto/), [protocolo B2](docs/secciones/05-protocolo-b2.tex).
+- Próximo paso: preparar el script de B2, ejecutar las cinco repeticiones cuando Reservas tenga sus endpoints y generar los CSV.
