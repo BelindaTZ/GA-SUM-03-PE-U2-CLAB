@@ -1,2 +1,77 @@
+```latex
 \subsection{Protocolo B2}
-\pendiente{Humberto Herrera Barco}{Describir cinco repeticiones, caída de BD, registro API y salud, fallo de proceso y medición de recuperación.}
+
+Las pruebas se ejecutan con el sistema iniciado mediante
+\texttt{docker compose up --build --wait}, verificando que todos los
+contenedores se encuentren en estado \texttt{healthy} antes de comenzar.
+Las solicitudes se realizan a través del API Gateway, disponible en
+\texttt{127.0.0.1:8080}, ya que el microservicio de Reservas no expone
+puertos directamente al anfitrión.
+
+Antes de iniciar las mediciones, se obtiene un JWT de prueba desde el
+servicio de Identidad y se registra una reserva mediante
+\texttt{POST /api/v1/reservas}. El identificador generado se utiliza
+durante las pruebas para consultar la misma reserva y verificar que
+sus datos permanezcan disponibles después de los fallos.
+
+\paragraph{Escenario 1: caída de la base de datos.}
+
+El procedimiento se repite cinco veces:
+
+\begin{enumerate}
+  \item Se consulta y registra el contador de reinicios del contenedor
+  de Reservas, que servirá como referencia para comprobar si hubo algún
+  reinicio durante la prueba.
+
+  \item Se detiene la base de datos mediante
+  \texttt{docker compose stop db-reservas} y se registra el momento
+  en que se ejecuta la operación.
+
+  \item Durante los siguientes 30\,s se envía una solicitud por segundo
+  a \texttt{GET /api/v1/reservas/\{id\}} y se almacena cada respuesta
+  del API. Al mismo tiempo, se consulta cada segundo el estado de salud
+  del contenedor de Reservas mediante \texttt{docker inspect}.
+
+  \item Una vez finalizado el periodo de observación, se inicia
+  nuevamente la base de datos con
+  \texttt{docker compose start db-reservas}. Se registra el momento
+  en que esta vuelve al estado \texttt{healthy}.
+
+  \item Se espera hasta que Reservas recupere también el estado
+  \texttt{healthy}. Finalmente, se consulta la reserva creada antes
+  de las pruebas para comprobar que sus datos siguen disponibles.
+\end{enumerate}
+
+\paragraph{Escenario 2: terminación forzada del proceso Java.}
+
+Se realizan cinco repeticiones del siguiente procedimiento:
+
+\begin{enumerate}
+  \item Se registra el contador de reinicios del contenedor antes de
+  provocar el fallo.
+
+    \item Se identifica el PID del proceso Java en el registro del
+  contenedor y se termina con
+  \texttt{docker compose exec reservas kill -KILL <PID>}. Se registra
+  la hora en que se envía la señal.
+
+  \item A partir de ese momento, se consulta cada segundo el estado
+  de salud del contenedor hasta que Reservas vuelva a
+  \texttt{healthy}.
+
+    \item Una vez recuperado el servicio, se recopilan el código de
+  salida del evento \texttt{die} de \texttt{docker events}, los valores
+  de \texttt{State.FinishedAt} y \texttt{State.StartedAt}, así como el
+  nuevo contador de reinicios.giyt 
+\end{enumerate}
+
+Entre una repetición y otra se dejan transcurrir 30\,s, manteniendo
+todos los servicios en estado \texttt{healthy} antes de comenzar
+la siguiente prueba.
+
+Los tiempos registrados tienen una resolución de 1\,s, correspondiente
+a la frecuencia con la que se consulta el estado del servicio. Al
+finalizar las pruebas, se conservan los volúmenes de Docker y los
+registros generados se almacenan en \texttt{data/b2/}, siguiendo
+la estructura definida en su archivo README.
+```
