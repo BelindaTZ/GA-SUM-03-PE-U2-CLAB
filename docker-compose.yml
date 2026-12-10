@@ -1,0 +1,74 @@
+name: clab-pe-u2
+
+services:
+  db-reservas:
+    image: postgres:17.12-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${RESERVAS_DB_NAME:?Completa RESERVAS_DB_NAME en .env}
+      POSTGRES_USER: ${RESERVAS_DB_USER:?Completa RESERVAS_DB_USER en .env}
+      POSTGRES_PASSWORD: ${RESERVAS_DB_PASSWORD:?Completa RESERVAS_DB_PASSWORD en .env}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"',
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+    volumes:
+      - reservas-datos:/var/lib/postgresql/data
+    networks: [datos-reservas]
+
+  reservas:
+    build:
+      context: .
+      dockerfile: src/servicio-reservas/Dockerfile
+    init: true
+    restart: unless-stopped
+    environment:
+      RESERVAS_PORT: 8082
+      RESERVAS_DB_URL: jdbc:postgresql://db-reservas:5432/${RESERVAS_DB_NAME}
+      RESERVAS_DB_USER: ${RESERVAS_DB_USER}
+      RESERVAS_DB_PASSWORD: ${RESERVAS_DB_PASSWORD}
+      CLAB_JWT_SECRET_BASE64: ${CLAB_JWT_SECRET_BASE64:?Completa CLAB_JWT_SECRET_BASE64 en .env}
+    depends_on:
+      db-reservas:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-fsS",
+          "--max-time",
+          "4",
+          "http://127.0.0.1:8082/health",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    networks: [clab, datos-reservas]
+
+  portainer:
+    image: portainer/portainer-ce:2.45.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORTAINER_HOST_PORT:-9443}:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer-datos:/data
+    networks: [monitoreo]
+
+networks:
+  clab: {}
+  monitoreo: {}
+  datos-reservas:
+    internal: true
+
+volumes:
+  reservas-datos:
+  portainer-datos:
