@@ -1,0 +1,16 @@
+{
+  "recorded_requests": 500,
+  "mean_latency_ms": 15.145412,
+  "p95_latency_ms": 24.8194,
+  "elapsed_seconds": 0.39666700000088895,
+  "requests_per_second": 1260.5031424315093,
+  "errors": 0,
+  "error_percent": 0.0,
+  "requests_with_upstream": 500,
+  "upstream_counts": {
+    "172.23.0.2:8082": 500
+  },
+  "complete": true,
+  "replicas": 1,
+  "repetition": 3
+}

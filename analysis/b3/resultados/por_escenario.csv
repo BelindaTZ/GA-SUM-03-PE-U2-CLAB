@@ -1,0 +1,3 @@
+replicas,repetitions,mean_latency_ms_median,mean_latency_ms_min,mean_latency_ms_max,p95_latency_ms_median,p95_latency_ms_min,p95_latency_ms_max,requests_per_second_median,requests_per_second_min,requests_per_second_max,error_percent_median,error_percent_min,error_percent_max
+1,3,20.505959,15.145412,26.6969058,35.0213,24.8194,42.7295,937.836097008191,720.6295188899348,1260.5031424315093,0.0,0.0,0.0
+3,3,39.2192694,33.5856362,44.3927462,76.3926,72.5701,80.7462,493.96420202042106,442.3297543558322,576.821290150885,0.0,0.0,0.0

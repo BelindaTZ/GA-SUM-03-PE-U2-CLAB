@@ -1,9 +1,15 @@
 \subsection{Resultados B3}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.70}
 \IfFileExists{../analysis/b3/resultados/tabla_ejecuciones.tex}{%
 Las siguientes tablas se generan desde los CSV originales mediante
 \texttt{analysis/b3/analizar.py}, después de verificar su integridad y
 la comparabilidad de las seis ejecuciones.
 
+\clearpage
 \paragraph{Resultados por ejecución.}
 \input{../analysis/b3/resultados/tabla_ejecuciones.tex}
 
@@ -21,17 +27,17 @@ extremos: mínimo y máximo, sin representar intervalos de confianza.}
 \end{figure}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{../analysis/b3/resultados/rendimiento.pdf}
+\includegraphics[width=0.75\linewidth]{../analysis/b3/resultados/rendimiento.pdf}
 \caption{Rendimiento por escenario, con las tres repeticiones y su rango.}
 \end{figure}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\linewidth]{../analysis/b3/resultados/errores.pdf}
+\includegraphics[width=0.75\linewidth]{../analysis/b3/resultados/errores.pdf}
 \caption{Porcentaje de errores por escenario y umbral del 1\,\% por ejecución.}
 \end{figure}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{../analysis/b3/resultados/distribucion.pdf}
+\includegraphics[width=0.85\linewidth]{../analysis/b3/resultados/distribucion.pdf}
 \caption{Distribución por instancia en cada ejecución. La numeración es
 local a cada ejecución; los identificadores constan en el CSV de distribución.}
 \end{figure}
@@ -41,3 +47,4 @@ preparado para leer las seis ejecuciones originales y generar automáticamente
 tablas, figuras y el contraste numérico de la hipótesis, sin introducir
 resultados manuales.
 }
+\clearpage

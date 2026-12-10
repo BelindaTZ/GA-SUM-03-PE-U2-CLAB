@@ -1,0 +1,12 @@
+﻿{
+    "host_os":  "Microsoft Windows 11 Pro",
+    "host_os_version":  "10.0.26300",
+    "processor":  "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+    "physical_memory_bytes":  17093988352,
+    "docker_cpu_count":  12,
+    "docker_memory_bytes":  8282796032,
+    "docker_version":  "29.9.3",
+    "compose_version":  "5.7.0",
+    "compose_project":  "clab-b3-nixon",
+    "container_limits":  "Sin límites CPU/memoria explícitos en Compose"
+}

@@ -1,0 +1,12 @@
+{
+  "throughput_increase_percent": -47.32936772254494,
+  "p95_reduction_percent": -118.13182263365438,
+  "all_runs_error_at_most_1_percent": true,
+  "hypothesis_met": false,
+  "thresholds": {
+    "throughput_increase_percent": 20,
+    "p95_reduction_percent": 10,
+    "maximum_error_percent_each_run": 1
+  },
+  "aggregation": "Mediana de cada métrica sobre tres repeticiones por escenario, sin agrupar sus latencias"
+}

@@ -1,0 +1,95 @@
+{
+  "analyzed_at_utc": "2026-12-10T06:52:57.966563+00:00",
+  "analysis_script_sha256": "1a9268ba9a7af736a6a1a92a10e1593c94e76e387ab4a77302b82df1ee06397f",
+  "python": "3.11.9",
+  "matplotlib": "3.11.0",
+  "common_conditions": {
+    "revision": "c9efa56324b6e0619310910da7ba7b8ee69f0030",
+    "url": "http://127.0.0.1:8081/api/v1/reservas/1",
+    "requested_requests": 500,
+    "concurrency": 20,
+    "warmup_requests": 20,
+    "timeout_seconds": 10.0,
+    "expected_status": 200,
+    "upstream_header": "X-B3-Upstream",
+    "python": "3.11.9",
+    "system": "Windows-10-10.0.26300-SP0",
+    "machine": "Nixon",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "logical_cpus": 12,
+    "environment_details": {
+      "host_os": "Microsoft Windows 11 Pro",
+      "host_os_version": "10.0.26300",
+      "processor": "Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz",
+      "physical_memory_bytes": 17093988352,
+      "docker_cpu_count": 12,
+      "docker_memory_bytes": 8282796032,
+      "docker_version": "29.9.3",
+      "compose_version": "5.7.0",
+      "compose_project": "clab-b3-nixon",
+      "container_limits": "Sin límites CPU/memoria explícitos en Compose"
+    }
+  },
+  "runs": [
+    {
+      "source": "1r-r1",
+      "replicas": 1,
+      "repetition": 1,
+      "checksums": {
+        "requests.csv": "ca88f1f7390eb1518c0c247c665d765a22f768ed865a7b97e7bd4c7219bb8795",
+        "summary.json": "e0e69f2f87d8f2328797d400e0225dadfcc70583451301eac03eeaeb5bd5dfcd",
+        "environment.json": "3b8991357029c3c6719c1dfa4f265e2063c44ed844c99d3800b094c3f80eecb2"
+      }
+    },
+    {
+      "source": "1r-r2",
+      "replicas": 1,
+      "repetition": 2,
+      "checksums": {
+        "requests.csv": "fa38aa33da1e395b55716f0a7f7f4ec2fa9cccf1fe1ec46a3d0eae8fdeb20c21",
+        "summary.json": "5d91c909eb9b1e9afab4e96e7454a31a81424e6b239272375a00ee8bbec7b379",
+        "environment.json": "36cde208f453e67faeb792b7ce0452c0e22e264d1e0a1dc3c146db3fcc7f9631"
+      }
+    },
+    {
+      "source": "1r-r3",
+      "replicas": 1,
+      "repetition": 3,
+      "checksums": {
+        "requests.csv": "357c21eca11960f9deb533cbe2cedc1b894f2fd5c6833139980a21ab28bb4f94",
+        "summary.json": "f9eba1570f0d054157d3f9ba421bf90f0de652b576b70143d194a7f676608935",
+        "environment.json": "d96ee4ec2587e3407e09dad6bf1cf8766f4e83f1669987832d12c55e959658b3"
+      }
+    },
+    {
+      "source": "3r-r1",
+      "replicas": 3,
+      "repetition": 1,
+      "checksums": {
+        "requests.csv": "2062d1ad349188621f2093d1cd2c983ea301574cc618159eab6520caad47527f",
+        "summary.json": "87ff7aba5c28cb80981ed7e0de5e841be87386a93dc6e1625f76270529755fbf",
+        "environment.json": "14faff873ff709f1ef1643dd114f5379915d4f0080724d400bb1a487a94d1bb6"
+      }
+    },
+    {
+      "source": "3r-r2",
+      "replicas": 3,
+      "repetition": 2,
+      "checksums": {
+        "requests.csv": "b574fee21d0dbde6570b2aec58ef1faeab3b0a6da1e7735d97eb45a689685b87",
+        "summary.json": "dded82443a624993356d6f2d42ad259cbfc5f7ea874c7de01d00bcac95f69968",
+        "environment.json": "af08529d62dd372f9b26d73d869aacb749bf61c3e3c3424f9d1377a9ea15a144"
+      }
+    },
+    {
+      "source": "3r-r3",
+      "replicas": 3,
+      "repetition": 3,
+      "checksums": {
+        "requests.csv": "dc5e9cce54d096dfa5c85b1e65a83646721315590980b4d3dc77024d869bd906",
+        "summary.json": "525921abffd6cd6fd22067bbe051a8e44c2f3408e575093a6d0fffcbcdd2c027",
+        "environment.json": "6bc08340739a9d568602e9c95fe37accda47e31320f82c545f970b7ac348fae2"
+      }
+    }
+  ]
+}

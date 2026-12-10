@@ -225,3 +225,16 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Documentación técnica](src/servicio-reservas/README.md).
   - Commit: `Integrar autenticacion JWT y validar microservicio contenerizado`.
 - Próximo paso: completar la validación mediante Postman, documentar la implementación en el informe técnico y consolidar los aportes individuales.
+
+## Sesión 12 — Mediciones y análisis del experimento B3
+- Fecha y hora: 10/12/2026, 01:40 – 01:52 
+- Integrantes presentes: Nixon Piguave Montaño.
+- Actividades realizadas:
+  - Ejecución alternada de las seis condiciones B3, con 500 solicitudes medidas, 20 solicitudes de calentamiento y hasta 20 clientes concurrentes por ejecución, usando el mismo GET protegido, reserva y JWT.
+  - Las seis ejecuciones terminaron completas con cero errores; las tres instancias recibieron solicitudes en cada escenario de tres réplicas.
+  - Validación de las seis ejecuciones y sus hashes; generación de tablas, figuras y contraste de la hipótesis desde los CSV originales.
+  - Redacción de la discusión y conclusión con los resultados observados y sus límites.
+- Entorno y revisión: Windows 11 Pro, Intel Core i7-8700, Docker Desktop 29.9.3 con 12 CPU lógicas y 7.71 GiB asignados, Compose 5.7.0, commit medido `c9efa56324b6e0619310910da7ba7b8ee69f0030`.
+- Resultado: rendimiento mediano de 937.836 solicitudes/s con una réplica y 493.964 con tres; p95 mediano de 35.021 ms y 76.393 ms, respectivamente; cero errores en las seis ejecuciones. La hipótesis no se cumplió.
+- Evidencias y datos: [seis ejecuciones y hashes](data/b3/), [análisis reproducible](analysis/b3/resultados/), [capturas propias](evidencias/nixon/).
+- Próximo paso: preparar la demostración de B3.

@@ -1,2 +1,14 @@
 \subsection{Discusión B3}
-\pendiente{Nixon Piguave Montaño}{Contrastar hipótesis, decisión para PFC y amenazas a validez.}
+
+Las seis ejecuciones completaron las 500 solicitudes medidas y registraron cero errores. La mediana del rendimiento fue de 937.836 solicitudes/s con una réplica y 493.964 solicitudes/s con tres, una disminución de 47.33\,\%. La mediana de latencia p95 pasó de 35.021\,ms a 76.393\,ms, un aumento de 118.13\,\%. La mediana de latencia media por solicitud también aumentó, de 20.506\,ms a 39.219\,ms.
+
+\paragraph{Contraste de la hipótesis.}
+La hipótesis esperaba que tres réplicas aumentaran el rendimiento mediano al menos un 20\,\%, redujeran el p95 mediano al menos un 10\,\% y mantuvieran los errores en 1\,\% o menos en cada ejecución. Se cumplió el umbral de errores, pero el rendimiento disminuyó y el p95 aumentó. Por tanto, la hipótesis no se cumplió en esta prueba.
+
+\paragraph{Distribución y comportamiento observado.}
+Con una réplica, cada ejecución fue atendida por una sola instancia. Con tres réplicas, las tres instancias recibieron solicitudes en cada repetición: 196/147/157 en la primera, 248/120/132 en la segunda y 238/148/114 en la tercera. La distribución confirma que el balanceador incorporó las instancias, pero no produjo una mejora de rendimiento en las condiciones medidas.
+
+\paragraph{Interpretación y límites.}
+La prueba se realizó en un solo equipo Windows 11 Pro con procesador Intel Core i7-8700, Docker Desktop con 12 CPU lógicas y aproximadamente 7.71\,GiB asignados. Las mediciones corresponden al commit \texttt{c9efa56}, a una única reserva consultada mediante GET autenticado y a tres repeticiones por escenario. El coste de mantener más procesos y el uso compartido de PostgreSQL son posibles factores, pero no se midió el uso de CPU, memoria ni la actividad de la base de datos durante cada lote; no se puede atribuir el resultado a un cuello de botella concreto.
+
+El rendimiento aumentó entre la primera y la tercera repetición en ambos escenarios. Esto es compatible con efectos de calentamiento, compilación JIT, caché u otras variaciones temporales, pero los datos no permiten distinguirlos. Tres repeticiones en una sola máquina tampoco permiten generalizar el resultado ni evaluar por sí mismas disponibilidad o tolerancia a fallos.
