@@ -4,8 +4,9 @@ de la Universidad Técnica Estatal de Quevedo.
 
 La práctica experimental se centra en el microservicio
 de Reservas y Agenda, encargado de gestionar las
-solicitudes de reserva y su estado. Su implementación
-se fundamenta en la arquitectura de microservicios
+solicitudes de reserva, la ocupación de los laboratorios
+y el estado de las reservas. Su implementación se
+fundamenta en la arquitectura de microservicios
 y el contrato API REST definidos previamente para
 el sistema.
 
@@ -14,3 +15,96 @@ del microservicio, así como la evaluación experimental
 del efecto de la construcción multietapa, la recuperación
 ante fallos y el escalado horizontal sobre su
 comportamiento operativo.
+
+\subsection{Antecedentes y trazabilidad}
+
+La implementación experimental parte de tres
+antecedentes desarrollados durante el Proyecto Fin
+de Curso (PFC) y los talleres preparatorios de
+la unidad:
+
+\begin{itemize}
+    \item \textbf{Entrega 2 del PFC:}
+    establece la arquitectura de microservicios,
+    las responsabilidades de los componentes y
+    la base tecnológica del sistema CLAB.
+    Se tomó como referencia la revisión
+    \href{https://github.com/Danxxx777/clab-pfc-7a/tree/ac37b8b75d49fe70a456a1a2e7d5a0a78951697c}{ac37b8b}
+    del repositorio
+    \href{https://github.com/Danxxx777/clab-pfc-7a}{clab-pfc-7a}.
+
+    \item \textbf{Taller de arquitectura de microservicios:}
+    proporciona el diseño de componentes, la
+    delimitación de responsabilidades y las
+    relaciones entre los servicios de Reservas,
+    Identidad y Laboratorios.
+    Su documentación se encuentra en
+    \href{https://github.com/JulianaEmanuel/GA-TL-02-FORM-Taller}
+    {GA-TL-02-FORM-Taller}.
+
+    \item \textbf{Taller de diseño y documentación del API REST:}
+    proporciona el contrato OpenAPI 3.0.3 y los
+    artefactos iniciales de Postman correspondientes
+    al microservicio de Reservas y Agenda.
+    Se recuperaron de la revisión
+    \href{https://github.com/JulianaEmanuel/GA-TL-04-FORM-Taller/tree/3e6e62f21adbffcb3fd55c0410f59504d12ffd98}
+    {3e6e62f} del repositorio
+    \href{https://github.com/JulianaEmanuel/GA-TL-04-FORM-Taller}
+    {GA-TL-04-FORM-Taller}.
+\end{itemize}
+
+Aunque la guía de la práctica identifica el taller
+preparatorio de OpenAPI como GA-TL-03, los artefactos
+grupales de CLAB utilizados en esta implementación
+se encuentran en el repositorio denominado
+GA-TL-04-FORM-Taller. Se conserva su denominación
+original para garantizar la trazabilidad documental.
+
+La recuperación de los artefactos iniciales se
+registra en los commits
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/a5c24d9}{a5c24d9}
+y
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/266e999}{266e999}
+del repositorio experimental.
+
+\subsection{Delimitación del alcance experimental}
+
+La práctica no constituye una reproducción completa
+de todos los servicios y archivos de la entrega 2.
+Se desarrolla una adaptación funcional del
+microservicio principal, conservando su
+responsabilidad de negocio, la base tecnológica
+y las operaciones seleccionadas del contrato REST.
+
+Esta delimitación responde a la necesidad de
+establecer un entorno controlado y reproducible
+para comparar las alternativas de construcción,
+recuperación y escalado, evitando que servicios
+adicionales introduzcan dependencias y variables
+ajenas al objeto de estudio.
+
+El entorno experimental incluye:
+
+\begin{itemize}
+    \item Microservicio de Reservas y Agenda.
+    \item Base de datos PostgreSQL con almacenamiento
+    persistente.
+    \item Infraestructura de monitoreo mediante Portainer.
+    \item Balanceador Nginx para el acceso al API
+    y el escalado horizontal.
+    \item Mecanismos locales de validación JWT y un
+    catálogo sintético de laboratorios.
+\end{itemize}
+
+No se despliegan los microservicios independientes
+de Identidad y Laboratorios ni el API Gateway
+original del PFC. Sus responsabilidades no se
+consideran implementadas integralmente; únicamente
+se incorporan los mecanismos mínimos necesarios
+para ejecutar y verificar las operaciones de
+Reservas dentro del entorno académico.
+
+Por tanto, los resultados obtenidos caracterizan
+la configuración experimental desplegada y no
+deben generalizarse directamente a la totalidad
+del sistema CLAB en producción.

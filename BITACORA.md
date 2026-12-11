@@ -281,3 +281,31 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Validación individual](evidencias/belinda/09-postman-validacion-endpoint.png).
   - Commit: `Actualizar Postman y automatizar la validacion del API REST`.
 - Próximo paso: documentar la trazabilidad con el PFC y los talleres preparatorios, las decisiones de implementación y las referencias bibliográficas en el informe LaTeX.
+
+## Sesión 15 — Documentación técnica y trazabilidad de la implementación
+
+- Fecha y hora: 10/12/2026 - 11/12/2026, 23:30 - 00:05.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Ampliación del contexto de la práctica experimental y documentación de su relación con la entrega 2 del PFC y los talleres preparatorios.
+  - Identificación de los repositorios y revisiones de referencia utilizados durante la adaptación del microservicio.
+  - Justificación de las decisiones de reutilización, adaptación, incorporación y delimitación de componentes.
+  - Documentación de la correspondencia entre las cuatro operaciones REST implementadas y el contrato OpenAPI original.
+  - Descripción de la arquitectura interna, persistencia, migraciones Flyway, control de concurrencia, autenticación JWT y autorización.
+  - Documentación de las diferencias y limitaciones respecto al contrato original y la arquitectura completa del PFC.
+  - Incorporación de los resultados de las 43 pruebas automatizadas, los diez casos HTTP de integración y las 32 comprobaciones de Postman.
+  - Incorporación de evidencias gráficas de ejecución real en el informe LaTeX.
+  - Consulta de fuentes académicas mediante SciSpace y contraste con publicaciones editoriales y documentación técnica oficial.
+  - Incorporación de cuatro referencias bibliográficas individuales y sus respectivas citas en formato IEEE mediante biblatex.
+  - Compilación de prueba del informe y verificación de la bibliografía.
+- Problemas encontrados y solución:
+  - Biber presentó un error de gestión de archivos temporales en Windows. Se configuró un directorio temporal local para permitir la generación correcta de la bibliografía.
+  - Se identificaron advertencias de formato relacionadas con rutas e identificadores extensos en LaTeX y se ajustó su representación.
+  - Se descartó una referencia publicada en agosto de 2021 por superar el límite estricto de cinco años establecido para la entrega.
+- Evidencias o commits relacionados:
+  - [Contexto y trazabilidad](docs/secciones/01-contexto.tex).
+  - [Implementación del API y JWT](docs/secciones/04-implementacion-api.tex).
+  - [Referencias bibliográficas individuales](docs/bibliografia/belinda.bib).
+  - [Evidencias de implementación](evidencias/belinda/).
+  - Commit: `Documentar trazabilidad e implementacion del microservicio`.
+- Próximo paso: consolidar los aportes individuales, la declaración de uso de inteligencia artificial y actualizar la documentación general del repositorio.

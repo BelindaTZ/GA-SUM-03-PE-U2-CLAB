@@ -1,2 +1,790 @@
 \subsection{Implementación del API y JWT}
-\pendiente{Belinda Toaquiza Zambrano}{Incluir matriz de correspondencia entre rutas, códigos, esquemas, validación, persistencia y contrato; explicar autenticación y pruebas Postman.}
+
+La implementación del microservicio de Reservas
+y Agenda conserva Java 25, Spring Boot 3.5.16
+y Maven Wrapper 3.9.12 como base tecnológica
+del PFC. Se organiza como un proyecto Maven
+con un único módulo ejecutable, localizado en
+\texttt{src/servicio-reservas}.
+
+La construcción del servicio se realizó de forma
+incremental, separando el modelo de dominio,
+la persistencia, la lógica de negocio, los
+controladores REST, la seguridad y las pruebas
+automatizadas.
+
+\subsubsection{Adaptación de los artefactos previos}
+
+En lugar de trasladar íntegramente la estructura
+de la entrega 2, se seleccionaron los elementos
+necesarios para establecer un microservicio
+autónomo dentro del entorno experimental.
+
+La Tabla~\ref{tab:adaptaciones-api} presenta
+las principales decisiones adoptadas.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Trazabilidad y adaptación de los componentes previos.}
+\label{tab:adaptaciones-api}
+\begin{tabularx}{\textwidth}{p{0.22\textwidth}XX}
+\toprule
+\textbf{Componente} &
+\textbf{Adaptación realizada} &
+\textbf{Justificación} \\
+\midrule
+
+Base tecnológica &
+Conservación de Java, Spring Boot y Maven. &
+Mantener continuidad con el PFC. \\
+
+Maven Wrapper &
+Recuperación de los archivos de construcción
+de la entrega 2. &
+Reproducir la compilación sin depender de
+una instalación global de Maven. \\
+
+Estructura del proyecto &
+Concentración del código ejecutable en el
+módulo de Reservas. &
+Delimitar el objeto de los experimentos
+y reducir dependencias externas. \\
+
+Persistencia &
+Implementación mediante Spring Data JPA,
+PostgreSQL y Flyway. &
+Organizar el acceso a datos y versionar
+el esquema de forma reproducible. \\
+
+Contrato REST &
+Recuperación de OpenAPI y selección de cuatro
+operaciones de reservas. &
+Mantener la interfaz funcional definida
+en el taller preparatorio. \\
+
+Identidad &
+Validación local de JWT y generación
+experimental de tokens. &
+Permitir solicitudes autenticadas sin
+desplegar un servidor de identidad completo. \\
+
+Laboratorios &
+Catálogo sintético inicializado mediante
+migraciones SQL. &
+Disponer de datos controlados sin depender
+del servicio externo de Laboratorios. \\
+
+API Gateway &
+Utilización de Nginx como balanceador
+del entorno experimental. &
+Facilitar la distribución de solicitudes
+entre una y tres réplicas. \\
+
+Postman &
+Adaptación de la colección original y
+adición de pruebas automatizadas. &
+Comprobar el comportamiento real del API
+contenerizado. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estas decisiones representan adaptaciones de
+alcance, construcción y mantenibilidad.
+No constituyen por sí mismas mejoras de
+rendimiento demostradas, puesto que no se
+realizó una comparación experimental directa
+entre todas las tecnologías originales y las
+utilizadas en esta práctica.
+
+\subsubsection{Organización interna del microservicio}
+
+El código se distribuye en paquetes con
+responsabilidades diferenciadas:
+
+\begin{itemize}
+    \item \texttt{model}: entidades del dominio
+    y estados de las reservas.
+
+    \item \texttt{repository}: interfaces de
+    persistencia y consultas JPA.
+
+    \item \texttt{dto}: estructuras de entrada,
+    salida y validación del API.
+
+    \item \texttt{service}: reglas de negocio
+    y delimitación de transacciones.
+
+    \item \texttt{controller}: exposición de
+    las operaciones REST.
+
+    \item \texttt{exception}: excepciones de
+    negocio y manejo centralizado de errores.
+
+    \item \texttt{security}: configuración del
+    decodificador JWT.
+\end{itemize}
+
+La separación evita exponer directamente las
+entidades de persistencia mediante el API.
+Los DTO permiten controlar los atributos
+recibidos y devueltos, mientras que el servicio
+centraliza las validaciones de negocio.
+
+\subsubsection{Correspondencia con el contrato OpenAPI}
+
+La especificación original se conserva en
+\texttt{docs/api/openapi.yaml}, utilizando
+OpenAPI 3.0.3 y el prefijo de rutas
+\texttt{/api/v1}.
+
+Se implementaron cuatro de las cinco operaciones
+documentadas en el taller preparatorio,
+superando el mínimo de tres requerido por la
+práctica experimental.
+
+La Tabla~\ref{tab:correspondencia-openapi}
+presenta las operaciones implementadas y
+los esquemas asociados.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Correspondencia entre el contrato y las operaciones implementadas.}
+\label{tab:correspondencia-openapi}
+\begin{tabularx}{\textwidth}{p{0.08\textwidth}p{0.25\textwidth}XXc}
+\toprule
+\textbf{HTTP} &
+\textbf{Ruta relativa a /api/v1} &
+\textbf{Entrada} &
+\textbf{Respuesta} &
+\textbf{Código} \\
+\midrule
+
+POST &
+\texttt{/reservas} &
+CrearReserva &
+Reserva &
+201 \\
+
+GET &
+\texttt{/reservas} &
+page, size &
+PaginaReservas &
+200 \\
+
+GET &
+\texttt{/reservas/\{id\}} &
+id &
+Reserva &
+200 \\
+
+PATCH &
+\texttt{/reservas/\{id\}} &
+CancelarReserva &
+ReservaCancelada &
+200 \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La creación obtiene el identificador del
+usuario a partir del JWT autenticado.
+El cuerpo de la solicitud incluye únicamente
+el laboratorio, la fecha, las horas de inicio
+y fin y el motivo de la reserva.
+
+La consulta individual recibe un identificador
+numérico positivo. El listado admite parámetros
+de paginación con valores predeterminados
+\texttt{page=1} y \texttt{size=10},
+y un máximo de cien elementos por página.
+
+La cancelación acepta exclusivamente el estado
+\texttt{CANCELADA} y un motivo obligatorio de
+hasta quinientos caracteres. La respuesta
+incorpora el motivo, la fecha y el usuario
+responsable de la cancelación.
+
+\subsubsection{Validación y respuestas de error}
+
+Las restricciones declarativas de Jakarta
+Validation comprueban la obligatoriedad de
+los campos, los identificadores positivos y
+el formato horario establecido en el contrato.
+
+Las reglas que requieren consultar información
+almacenada se implementan en la capa de servicio,
+incluyendo la existencia del laboratorio,
+el solapamiento de reservas y la autorización
+de las cancelaciones.
+
+Las excepciones se centralizan mediante
+\texttt{GlobalExceptionHandler}, mientras
+que Spring Security gestiona los rechazos
+producidos durante la autenticación.
+
+Las respuestas de error contienen los
+atributos \texttt{codigo}, \texttt{mensaje}
+y \texttt{correlacionId}, con una colección
+opcional de detalles de validación.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Tratamiento de errores del API.}
+\label{tab:errores-api}
+\begin{tabularx}{\textwidth}{cp{0.36\textwidth}X}
+\toprule
+\textbf{HTTP} &
+\textbf{Código de negocio} &
+\textbf{Condición} \\
+\midrule
+
+400 &
+\texttt{SOLICITUD\_INVALIDA} &
+Datos, parámetros o intervalos inválidos. \\
+
+401 &
+\texttt{NO\_AUTENTICADO} &
+JWT ausente, inválido o expirado. \\
+
+403 &
+\texttt{ACCESO\_DENEGADO} &
+Cancelación de una reserva ajena. \\
+
+404 &
+\texttt{LABORATORIO\_NO\_ENCONTRADO} &
+Laboratorio inexistente. \\
+
+404 &
+\texttt{RESERVA\_NO\_ENCONTRADA} &
+Reserva inexistente o no visible. \\
+
+409 &
+\texttt{HORARIO\_NO\_DISPONIBLE} &
+Solapamiento con una reserva activa
+o bloqueo vigente. \\
+
+409 &
+\texttt{ESTADO\_RESERVA\_INVALIDO} &
+Cancelación incompatible con el estado actual. \\
+
+409 &
+\texttt{CONFLICTO\_CONCURRENTE} &
+Conflicto detectado mediante control
+de versión optimista. \\
+
+500 &
+\texttt{ERROR\_INTERNO} &
+Fallo inesperado de la aplicación. \\
+
+503 &
+\texttt{DEPENDENCIA\_NO\_DISPONIBLE} &
+Determinados fallos de acceso a
+dependencias de persistencia. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El identificador de correlación se genera
+mediante UUID para individualizar las respuestas
+de error. En los fallos internos y de acceso
+a dependencias también se registra en los
+logs de la aplicación.
+
+\subsubsection{Persistencia y control de concurrencia}
+
+Se implementaron las entidades Reserva,
+Laboratorio y BloqueoHorario, junto con
+sus correspondientes repositorios JPA.
+
+El esquema de PostgreSQL se administra mediante
+dos migraciones Flyway:
+
+\begin{itemize}
+    \item \texttt{V1\_\_crear\_esquema.sql}:
+    creación de tablas, claves, restricciones
+    e índices.
+
+    \item \texttt{V2\_\_catalogo\_laboratorios.sql}:
+    incorporación de tres laboratorios
+    sintéticos para las pruebas experimentales.
+\end{itemize}
+
+La utilización de migraciones permite que las
+estructuras necesarias se inicialicen
+automáticamente sobre una base de datos nueva.
+
+La propiedad \texttt{ddl-auto=validate}
+permite verificar la correspondencia entre
+las entidades y el esquema administrado
+por Flyway.
+
+Para determinar el solapamiento entre una
+reserva existente $r$ y una solicitud $s$,
+se aplica la condición:
+
+\[
+r_{\mathrm{inicio}} < s_{\mathrm{fin}}
+\quad \land \quad
+r_{\mathrm{fin}} > s_{\mathrm{inicio}}.
+\]
+
+La condición se evalúa para el mismo laboratorio
+y fecha, considerando las reservas pendientes
+o confirmadas y los bloqueos vigentes.
+
+Los intervalos consecutivos son permitidos
+cuando el final de uno coincide exactamente
+con el inicio del siguiente.
+
+Durante la creación se adquiere un bloqueo
+pesimista sobre el laboratorio dentro de una
+transacción. PostgreSQL proporciona mecanismos
+de bloqueo a nivel de fila que permiten
+coordinar el acceso concurrente a los registros
+hasta la finalización de la transacción
+\cite{belinda2024postgreslocking}.
+
+En la implementación experimental, este
+mecanismo se incorpora mediante
+\nolinkurl{PESSIMISTIC_WRITE} en el repositorio
+de laboratorios. Las comprobaciones de
+solapamiento y la persistencia de la reserva
+se realizan dentro de la misma transacción.
+
+Esta decisión permite coordinar las operaciones
+de creación a través de una base de datos
+compartida, sin depender de mecanismos de
+sincronización exclusivos de una instancia
+Java.
+
+Su efectividad requiere que las operaciones
+concurrentes que modifican la ocupación
+respeten el mismo protocolo de coordinación.
+
+El control de versión optimista de la entidad
+Reserva permite detectar modificaciones
+concurrentes incompatibles.
+
+La cancelación constituye una modificación
+del estado de la reserva y no una eliminación
+física. Se conservan el motivo, la fecha y
+el usuario responsable, mientras que el
+intervalo deja de considerarse ocupado por
+una reserva activa.
+
+La eficacia de estos mecanismos bajo
+concurrencia real de operaciones de escritura
+no se cuantificó en los experimentos de
+rendimiento de lectura.
+
+\subsubsection{Autenticación y autorización}
+
+Las cuatro operaciones REST se protegen mediante
+Spring Security y autenticación Bearer basada
+en JWT.
+
+El decodificador se configura para aceptar
+el algoritmo HS256 y una clave secreta
+codificada en Base64 de, al menos, treinta
+y dos bytes después de su decodificación.
+
+La clave se proporciona mediante la variable
+de entorno \texttt{CLAB\_JWT\_SECRET\_BASE64},
+sin almacenarla en el código fuente ni en
+el repositorio.
+
+La validación del token comprende:
+
+\begin{itemize}
+    \item Firma criptográfica HS256.
+    \item Emisor \texttt{clab-identidad-lab}.
+    \item Audiencia \texttt{clab-reservas}.
+    \item Expiración obligatoria y comprobación
+    temporal.
+    \item Identificador numérico positivo
+    en el atributo \texttt{sub}.
+\end{itemize}
+
+La aplicación utiliza una política de sesión
+sin estado. Cada solicitud protegida debe
+presentar un token válido, independientemente
+de la réplica que la procese.
+
+La comprobación de la audiencia se relaciona
+con las recomendaciones de seguridad para
+restringir el uso de tokens al servidor de
+recursos previsto y limitar su utilización
+fuera del contexto autorizado
+\cite{belinda2025oauthsecurity}.
+
+En el entorno experimental, todas las
+réplicas utilizan la misma configuración
+de validación criptográfica, lo que permite
+procesar solicitudes autenticadas sin
+mantener una sesión de usuario asociada
+a un contenedor específico.
+
+El endpoint \texttt{/health} permanece público
+para permitir las comprobaciones de salud
+de Docker y de la infraestructura de despliegue.
+
+La autenticación identifica al usuario,
+mientras que la autorización comprueba sus
+permisos sobre la reserva solicitada.
+Las consultas se restringen a las reservas
+propias y únicamente el propietario puede
+cancelarlas.
+
+Esta política reduce la exposición de recursos
+pertenecientes a otros usuarios y se relaciona
+con la prevención de fallos de autorización
+a nivel de objeto descritos por OWASP
+\cite{belinda2023owaspapi}.
+
+La generación de tokens para usuarios
+sintéticos se realiza mediante el script
+\nolinkurl{scripts/generar-token.ps1}.
+
+Este mecanismo es exclusivo del laboratorio
+experimental: no implementa un servidor
+de autorización OAuth completo ni representa
+un mecanismo de emisión de credenciales
+apropiado para producción.
+
+El secreto compartido permite generar tokens
+para los usuarios sintéticos del laboratorio,
+por lo que su conocimiento equivale a la
+capacidad de emitir credenciales aceptadas
+por el microservicio.
+
+Una eventual integración en producción
+deberá considerar un emisor de identidad
+independiente, mecanismos seguros de emisión
+y gestión de tokens, protección del transporte
+y restricciones de privilegios.
+
+Las recomendaciones de seguridad establecidas
+en RFC 9700 proporcionan una referencia para
+evaluar estas decisiones en una futura
+integración de autorización
+\cite{belinda2025oauthsecurity}.
+
+\subsubsection{Configuración del entorno contenerizado}
+
+Las propiedades de conexión a PostgreSQL,
+la configuración del puerto y el secreto
+JWT se obtienen mediante variables de entorno.
+
+El archivo \texttt{.env.example} documenta
+las variables necesarias, mientras que
+\texttt{.env} contiene los valores locales
+y permanece excluido del control de versiones.
+
+El microservicio escucha en el puerto interno
+8082. El balanceador Nginx proporciona el
+acceso mediante el puerto local 8080 y
+reenvía las solicitudes al servicio,
+incluyendo la cabecera de autorización.
+
+Spring Boot Actuator expone el estado de salud
+de la aplicación y su dependencia de base
+de datos. Esta información permite comprobar
+la disponibilidad operativa del contenedor
+antes de ejecutar las solicitudes funcionales.
+
+\subsubsection{Pruebas automatizadas e integración}
+
+La validación del microservicio se realizó
+en distintos niveles, separando las pruebas
+automatizadas sobre H2 de las comprobaciones
+sobre el despliegue real con PostgreSQL.
+
+La utilización del contrato como referencia
+para comprobar respuestas nominales y de
+error se relaciona con los enfoques de
+pruebas de caja negra de API REST
+descritos en \cite{belinda2022resttestgen}.
+
+En esta práctica las solicitudes y aserciones
+fueron diseñadas específicamente para CLAB;
+no se utilizó la herramienta RestTestGen.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados de las pruebas automatizadas del microservicio.}
+\label{tab:pruebas-api-java}
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+\textbf{Clase de prueba} &
+\textbf{Ejecutadas} &
+\textbf{Fallos} &
+\textbf{Errores} \\
+\midrule
+
+ReservasApplicationTest & 3 & 0 & 0 \\
+PersistenciaTest & 7 & 0 & 0 \\
+ReservaServiceTest & 15 & 0 & 0 \\
+ReservaApiTest & 18 & 0 & 0 \\
+
+\midrule
+\textbf{Total} & \textbf{43} & \textbf{0} & \textbf{0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La ejecución final de Maven del 9 de diciembre
+de 2026 registró 43 pruebas exitosas, sin
+fallos, errores ni omisiones, con un tiempo
+total de construcción de 15,686 segundos.
+
+Las pruebas HTTP mediante MockMvc utilizaron
+tokens realmente firmados, comprobando
+la aceptación de credenciales válidas y el
+rechazo de firmas incorrectas, tokens expirados
+y atributos de autenticación incompatibles.
+
+Posteriormente, se desplegaron PostgreSQL,
+Reservas, Nginx y Portainer mediante Docker
+Compose. Se verificaron las dos migraciones
+Flyway y el estado de salud del microservicio.
+
+Las comprobaciones funcionales sobre el
+despliegue real obtuvieron los resultados
+presentados en la Tabla~\ref{tab:integracion-api}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados HTTP de la integración contenerizada.}
+\label{tab:integracion-api}
+\begin{tabularx}{\textwidth}{Xrr}
+\toprule
+\textbf{Caso} &
+\textbf{Esperado} &
+\textbf{Obtenido} \\
+\midrule
+
+Acceso sin JWT & 401 & 401 \\
+Acceso con JWT válido & 200 & 200 \\
+Creación de reserva & 201 & 201 \\
+Consulta individual & 200 & 200 \\
+Listado paginado & 200 & 200 \\
+Solapamiento horario & 409 & 409 \\
+Consulta de reserva ajena & 404 & 404 \\
+Cancelación ajena & 403 & 403 \\
+Cancelación autorizada & 200 & 200 \\
+Cancelación repetida & 409 & 409 \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La reserva utilizada en estas comprobaciones
+permaneció almacenada en PostgreSQL después
+de su cancelación, conservando el identificador
+del usuario responsable.
+
+\subsubsection{Adaptación y validación de Postman}
+
+La colección original del taller incluía
+cinco operaciones y ejemplos estáticos de
+respuestas.
+
+Para el entorno contenerizado se conservaron
+las cuatro operaciones implementadas y se
+incorporaron ocho solicitudes ejecutables,
+incluyendo escenarios nominales y de error.
+
+Se sustituyó el identificador fijo de reserva
+por una variable dinámica, obtenida de la
+respuesta del POST. También se incorporaron
+una fecha configurable y dos JWT correspondientes
+a usuarios diferentes.
+
+El uso de comprobaciones funcionales derivadas
+de una especificación permite evaluar el
+comportamiento observable del API sin depender
+directamente de su implementación interna.
+
+Este principio se relaciona con los enfoques
+de pruebas de caja negra basados en OpenAPI,
+en los que la descripción de la interfaz
+sirve como referencia para construir y
+evaluar escenarios nominales y de error
+\cite{belinda2022resttestgen}.
+
+A diferencia de las herramientas de generación
+automática de casos de prueba estudiadas en
+dicha investigación, en CLAB los escenarios
+fueron seleccionados explícitamente según
+el contrato y las reglas de negocio del
+microservicio.
+
+Cada solicitud incorpora cuatro comprobaciones:
+código HTTP, formato JSON, esquema de respuesta
+y una condición específica de negocio.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados de la ejecución automatizada de Postman.}
+\label{tab:postman-api}
+\begin{tabularx}{\textwidth}{Xrrr}
+\toprule
+\textbf{Solicitud} &
+\textbf{HTTP} &
+\textbf{Pruebas} &
+\textbf{Aprobadas} \\
+\midrule
+
+Acceso sin token & 401 & 4 & 4 \\
+Crear reserva & 201 & 4 & 4 \\
+Listar reservas & 200 & 4 & 4 \\
+Consultar por identificador & 200 & 4 & 4 \\
+Crear reserva solapada & 409 & 4 & 4 \\
+Cancelar reserva ajena & 403 & 4 & 4 \\
+Cancelar reserva propia & 200 & 4 & 4 \\
+Repetir cancelación & 409 & 4 & 4 \\
+
+\midrule
+\textbf{Total} & & \textbf{32} & \textbf{32} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La ejecución mediante Collection Runner
+del 10 de diciembre de 2026 registró
+32 comprobaciones aprobadas, sin fallos,
+omisiones ni errores.
+
+La duración total fue de 2,329 segundos
+y el tiempo medio de respuesta registrado
+por Postman fue de 158 ms.
+
+Adicionalmente, se realizó una consulta
+individual de la reserva cancelada mediante
+una copia temporal de la solicitud GET,
+obteniendo HTTP 200 y cuatro comprobaciones
+aprobadas.
+
+Estos tiempos corresponden a una validación
+funcional y no constituyen mediciones de
+rendimiento comparables con el experimento B3.
+
+\subsubsection{Evidencias de la implementación}
+
+Las evidencias fueron obtenidas durante
+ejecuciones reales en el equipo de la
+responsable de implementación.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {../evidencias/belinda/01-despliegue-microservicio.png}
+    \caption{Despliegue contenerizado y verificación
+    de salud del microservicio.}
+    \label{fig:belinda-despliegue}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {../evidencias/belinda/05-conflictos-y-autorizacion.png}
+    \caption{Comprobación de conflictos horarios
+    y restricciones de autorización.}
+    \label{fig:belinda-autorizacion}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {../evidencias/belinda/07-persistencia-postgresql.png}
+    \caption{Migraciones Flyway y almacenamiento
+    de la reserva cancelada en PostgreSQL.}
+    \label{fig:belinda-persistencia}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {../evidencias/belinda/08a-postman-collection-runner.png}
+    \caption{Primera parte de los resultados
+    de Collection Runner: 32 comprobaciones
+    aprobadas.}
+    \label{fig:belinda-postman-a}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]
+    {../evidencias/belinda/08b-postman-collection-runner.png}
+    \caption{Segunda parte de la misma ejecución
+    automatizada de Postman.}
+    \label{fig:belinda-postman-b}
+\end{figure}
+
+El inventario completo de las diez capturas,
+junto con su descripción, se encuentra en
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/tree/main/evidencias/belinda}
+{\nolinkurl{evidencias/belinda}}.
+
+\clearpage
+
+\subsubsection{Diferencias y limitaciones respecto al contrato}
+
+La especificación OpenAPI original permanece
+como antecedente documental y no se modifica
+para ocultar las diferencias de implementación.
+
+Se identifican las siguientes delimitaciones:
+
+\begin{itemize}
+    \item La operación de consulta de disponibilidad
+    permanece documentada en OpenAPI, pero no se
+    implementa en esta práctica.
+
+    \item Las dependencias de Identidad y Laboratorios
+    se sustituyen por mecanismos locales.
+    Por ello, no se evalúan las comunicaciones
+    ni los fallos de dichos servicios externos.
+
+    \item La política de visibilidad de las consultas
+    se concreta restringiendo el acceso a las
+    reservas del usuario autenticado.
+
+    \item El rechazo de propiedades JSON desconocidas
+    se aplica globalmente. Esta validación es
+    más restrictiva para la creación que el
+    esquema original de dicha operación.
+
+    \item Las consultas de reservas canceladas
+    pueden incorporar los atributos de auditoría
+    de cancelación. El esquema Reserva original
+    no prohíbe propiedades adicionales.
+
+    \item La gestión de indisponibilidad contempla
+    determinados fallos de PostgreSQL mediante
+    HTTP 503. El contrato original contempla
+    principalmente fallos de servicios externos
+    y no documenta HTTP 503 para el listado
+    de reservas.
+
+    \item Los fallos de infraestructura pueden
+    producir respuestas del balanceador distintas
+    de los errores JSON generados por la aplicación.
+    Estas condiciones se analizan en B2.
+\end{itemize}
+
+En consecuencia, la validación demuestra la
+correspondencia funcional de las cuatro operaciones
+seleccionadas en los escenarios comprobados,
+sin afirmar una conformidad exhaustiva de
+todas las respuestas posibles del contrato.
