@@ -199,7 +199,7 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
 
 ## Sesión 11 — Autenticación JWT e integración funcional del microservicio
 
-- Fecha y hora: 09/12/2026, 22:34 - 23:30.
+- Fecha y hora: 09/12/2026, 22:34 - 23:20.
 - Integrantes presentes: Belinda Toaquiza Zambrano.
 - Actividades realizadas:
   - Revisión del estado actualizado del repositorio y de la configuración del balanceador Nginx.
@@ -253,3 +253,31 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - Las respuestas 504 se explican porque Nginx corta a los 15 s (`proxy_read_timeout`) mientras el pool de conexiones espera hasta 30 s; se mantiene así para la medición y se analizará en la discusión.
 - Evidencias o commits relacionados: [script B2](experimentos/b2/medir_b2.py), [datos B2](data/b2/), [capturas](evidencias/humberto/).
 - Próximo paso: script de análisis de B2 con tablas y gráficos, y redacción de resultados, discusión y conclusiones de B2.
+
+## Sesión 14 — Adaptación y validación automatizada de Postman
+
+- Fecha y hora: 10/12/2026, 22:00 - 23:30.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Revisión del estado actualizado del repositorio y de los entregables frente a la rúbrica de la práctica experimental.
+  - Identificación de las adaptaciones necesarias respecto al contrato OpenAPI y los artefactos Postman del taller preparatorio.
+  - Actualización de la colección Postman para el despliegue contenerizado mediante Nginx.
+  - Configuración de ocho solicitudes funcionales correspondientes a las cuatro operaciones REST implementadas.
+  - Incorporación de comprobaciones automáticas de códigos HTTP, esquemas JSON y reglas de negocio.
+  - Configuración de variables de entorno, dos usuarios de prueba mediante JWT y captura dinámica del identificador de reserva.
+  - Ejecución de la colección mediante Collection Runner: 32 comprobaciones aprobadas, sin fallos, omisiones ni errores.
+  - Validación individual de una reserva cancelada mediante GET, con cuatro comprobaciones aprobadas.
+  - Recopilación de tres capturas adicionales de Postman.
+  - Actualización de la documentación del API y del inventario de evidencias.
+- Problemas encontrados y solución:
+  - La colección original incluía una operación de disponibilidad fuera del alcance experimental y ejemplos estáticos sin comprobaciones automáticas. Se adaptó a las cuatro operaciones implementadas, conservando el contrato original como referencia.
+  - Se sustituyó el identificador fijo de reserva por una variable dinámica obtenida de la respuesta del POST.
+  - Para la consulta individual posterior a la cancelación se utilizó una copia temporal de la solicitud GET, sin alterar la secuencia original de la colección.
+- Evidencias o commits relacionados:
+  - [Contrato y colección Postman](docs/api/).
+  - [Documentación del API](docs/api/README.md).
+  - [Collection Runner, primera parte](evidencias/belinda/08a-postman-collection-runner.png).
+  - [Collection Runner, segunda parte](evidencias/belinda/08b-postman-collection-runner.png).
+  - [Validación individual](evidencias/belinda/09-postman-validacion-endpoint.png).
+  - Commit: `Actualizar Postman y automatizar la validacion del API REST`.
+- Próximo paso: documentar la trazabilidad con el PFC y los talleres preparatorios, las decisiones de implementación y las referencias bibliográficas en el informe LaTeX.
