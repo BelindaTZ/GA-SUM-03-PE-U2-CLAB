@@ -1,0 +1,2 @@
+fecha_hora,commit_base,variante,repeticion,imagen_base_bytes,build_sin_cache_segundos,rebuild_con_cache_segundos,arranque_saludable_segundos,estado
+2026-12-10T21:02:41-05:00,e9098c68f76b6dfa49411c9154327878d79d6d68,una_etapa,3,459290649,590.673,39.893,10.776,ok
