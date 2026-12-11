@@ -29,7 +29,7 @@ fecha_hora,repeticion,endpoint,codigo_http,codigo_error,milisegundos
 fecha_hora,commit_base,repeticion,motivo_terminacion,hora_terminacion,hora_fin_contenedor,codigo_salida_contenedor,hora_inicio_contenedor,hora_healthy,segundos_a_healthy,reinicios_antes,reinicios_despues,estado
 ```
 
-- `motivo_terminacion`: comando y señal usados, por ejemplo `kill -TERM 1 dentro del contenedor`.
+- `motivo_terminacion`: comando y señal usados, por ejemplo `kill -KILL <PID> dentro del contenedor (proceso java)`.
 - `hora_fin_contenedor` y `hora_inicio_contenedor`: valores `State.FinishedAt` y `State.StartedAt` de `docker inspect`.
 - `segundos_a_healthy`: desde `hora_terminacion` hasta `hora_healthy`.
 - `reinicios_antes` y `reinicios_despues`: contador de reinicios de Docker; la diferencia esperada es 1.

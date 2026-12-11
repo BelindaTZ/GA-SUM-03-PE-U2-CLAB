@@ -3,7 +3,7 @@
 Las pruebas se ejecutan con el sistema iniciado mediante
 \texttt{docker compose up --build --wait}, verificando que todos los
 contenedores se encuentren en estado \texttt{healthy} antes de comenzar.
-Las solicitudes se realizan a través del API Gateway, disponible en
+Las solicitudes se realizan a través del balanceador Nginx, disponible en
 \texttt{127.0.0.1:8080}, ya que el microservicio de Reservas no expone
 puertos directamente al anfitrión.
 
