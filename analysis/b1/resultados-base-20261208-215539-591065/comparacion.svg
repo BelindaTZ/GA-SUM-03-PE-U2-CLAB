@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" font-family="sans-serif" fill="#172c3c">
+<title>Medias por variante del experimento B1</title>
+<rect width="760" height="520" fill="white"/>
+<text x="28" y="36" font-size="24" font-weight="bold">Experimento B1</text>
+<text x="28" y="70" font-size="17" font-weight="bold">Tamaño de imagen (MiB)</text>
+<text x="28" y="100" font-size="14">Multietapa</text>
+<rect x="140" y="85" width="182.67" height="19" fill="#176780"/>
+<text x="594" y="100" font-size="14">156 (n=3)</text>
+<text x="28" y="130" font-size="14">Una etapa</text>
+<rect x="140" y="115" width="440.00" height="19" fill="#a15723"/>
+<text x="594" y="130" font-size="14">377 (n=3)</text>
+<text x="28" y="180" font-size="17" font-weight="bold">Compilación sin caché (s)</text>
+<text x="28" y="210" font-size="14">Multietapa</text>
+<rect x="140" y="195" width="399.43" height="19" fill="#176780"/>
+<text x="594" y="210" font-size="14">91.4 (n=3)</text>
+<text x="28" y="240" font-size="14">Una etapa</text>
+<rect x="140" y="225" width="440.00" height="19" fill="#a15723"/>
+<text x="594" y="240" font-size="14">101 (n=3)</text>
+<text x="28" y="290" font-size="17" font-weight="bold">Reconstrucción con caché (s)</text>
+<text x="28" y="320" font-size="14">Multietapa</text>
+<rect x="140" y="305" width="369.44" height="19" fill="#176780"/>
+<text x="594" y="320" font-size="14">21.8 (n=3)</text>
+<text x="28" y="350" font-size="14">Una etapa</text>
+<rect x="140" y="335" width="440.00" height="19" fill="#a15723"/>
+<text x="594" y="350" font-size="14">25.9 (n=3)</text>
+<text x="28" y="400" font-size="17" font-weight="bold">Arranque saludable (s)</text>
+<text x="28" y="430" font-size="14">Multietapa</text>
+<rect x="140" y="415" width="0.00" height="19" fill="#176780"/>
+<text x="594" y="430" font-size="14">Sin datos</text>
+<text x="28" y="460" font-size="14">Una etapa</text>
+<rect x="140" y="445" width="0.00" height="19" fill="#a15723"/>
+<text x="594" y="460" font-size="14">Sin datos</text>
+</svg>
