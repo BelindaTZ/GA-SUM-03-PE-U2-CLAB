@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\caption{Medias del experimento B1. Cada variante tiene tres observaciones.}
+\begin{tabular}{lrr}
+\toprule
+Métrica & Multietapa & Una etapa \\
+\midrule
+Tamaño de imagen (MiB) & 157.105 & 438.013 \\
+Compilación sin caché (s) & 438.804 & 477.513 \\
+Reconstrucción con caché (s) & 34.104 & 39.538 \\
+Arranque saludable (s) & 12.692 & 12.648 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\small
+\begin{tabular}{l l}
+\multicolumn{2}{l}{\textbf{Tamaño de imagen (MiB)}} \\
+Multietapa & \textcolor{blue!60!black}{\rule{2.152cm}{2mm}}\ 157.105 \\
+Una etapa & \textcolor{orange!85!black}{\rule{6.000cm}{2mm}}\ 438.013 \\
+\addlinespace
+\multicolumn{2}{l}{\textbf{Compilación sin caché (s)}} \\
+Multietapa & \textcolor{blue!60!black}{\rule{5.514cm}{2mm}}\ 438.804 \\
+Una etapa & \textcolor{orange!85!black}{\rule{6.000cm}{2mm}}\ 477.513 \\
+\addlinespace
+\multicolumn{2}{l}{\textbf{Reconstrucción con caché (s)}} \\
+Multietapa & \textcolor{blue!60!black}{\rule{5.175cm}{2mm}}\ 34.104 \\
+Una etapa & \textcolor{orange!85!black}{\rule{6.000cm}{2mm}}\ 39.538 \\
+\addlinespace
+\multicolumn{2}{l}{\textbf{Arranque saludable (s)}} \\
+Multietapa & \textcolor{blue!60!black}{\rule{6.000cm}{2mm}}\ 12.692 \\
+Una etapa & \textcolor{orange!85!black}{\rule{5.979cm}{2mm}}\ 12.648 \\
+\addlinespace
+\end{tabular}
+\caption{Comparación de medias de B1. Cada métrica usa una escala propia y las barras parten de cero.}
+\end{figure}

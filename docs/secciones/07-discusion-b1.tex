@@ -1,2 +1,24 @@
 \subsection{Discusión B1}
-\pendiente{Juliana Emanuel Pino}{Contrastar hipótesis, decisión para PFC y amenazas a validez.}
+
+\paragraph{Contraste de la hipótesis.}
+La imagen multietapa fue un 64,13\,\% más pequeña en promedio, por encima
+del 25\,\% previsto. La diferencia es consistente con la composición de
+ambas imágenes. La multietapa conserva el JAR, el JRE y las dependencias
+de ejecución. La variante de una etapa conserva además el JDK y los
+archivos producidos o descargados durante la compilación.
+
+\paragraph{Interpretación de los tiempos.}
+La multietapa registró menores tiempos medios de construcción en estas
+ejecuciones. El arranque fue de 12,692\,s frente a 12,648\,s, una
+diferencia de 0,044\,s entre medias. El estado de salud se consultó por
+intervalos y solo se hicieron tres repeticiones por variante, por lo que
+los datos ofrecen poca resolución para distinguir los tiempos de arranque.
+
+\paragraph{Límites y decisión de despliegue.}
+La construcción sin caché incluye descargas de Maven y de los repositorios
+del sistema base. Los fallos de resolución de dependencias muestran que la
+conectividad puede influir en los tiempos. Además, el último reintento
+usó una nueva instancia de PostgreSQL y las pruebas se ejecutaron en un
+solo equipo. Para el despliegue de Reservas se propone conservar la
+imagen multietapa por la reducción observada de tamaño y el arranque
+saludable verificado.

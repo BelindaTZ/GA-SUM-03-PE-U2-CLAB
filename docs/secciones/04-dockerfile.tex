@@ -1,2 +1,22 @@
 \subsection{Decisiones del Dockerfile}
-\pendiente{Juliana Emanuel Pino}{Explicar fragmentos breves línea por línea: etapas, versiones, caché, usuario, exclusiones y healthcheck.}
+
+\paragraph{Compilación.}
+La primera instrucción \texttt{FROM} fija Eclipse Temurin 25 sobre Ubuntu
+Noble con JDK para compilar Reservas y Agenda. Las instrucciones \texttt{COPY}
+incorporan primero Maven Wrapper, su configuración y los dos archivos
+\texttt{pom.xml}. Luego, \texttt{dependency:go-offline} descarga las
+dependencias. El código fuente se copia después, de modo que un cambio en
+Java pueda reutilizar la capa de dependencias. Antes de ejecutar el Wrapper,
+se normalizan los saltos de línea para que el script funcione también cuando
+se construye desde un clon en Windows.
+
+\paragraph{Ejecución y verificación de salud.}
+La segunda etapa usa Eclipse Temurin 25 con JRE. La instrucción
+\texttt{COPY --from=build} transfiere el JAR generado por Maven y
+\texttt{USER 10001:10001} ejecuta el servicio sin privilegios de
+administrador. El \texttt{HEALTHCHECK} consulta \texttt{/health} de Spring Boot
+Actuator, que incluye el estado de la conexión con PostgreSQL. El archivo
+\texttt{.dockerignore} está en la raíz del contexto de construcción y excluye
+archivos locales, resultados y credenciales del contexto. La variante de
+una etapa usa el mismo proceso de compilación y el mismo chequeo de salud,
+pero conserva el JDK y las herramientas de compilación.

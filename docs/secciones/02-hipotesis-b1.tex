@@ -1,2 +1,11 @@
 \subsection{Objetivo e hipótesis B1}
-\pendiente{Juliana Emanuel Pino}{Formular objetivo e hipótesis cuantificada antes de medir.}
+% Borrador preparado con Codex. Umbral redactado antes de la primera medición; pendiente de revisión final.
+El objetivo de B1 es comparar el tamaño de las imágenes Docker del
+microservicio de Reservas y Agenda, el tiempo de construcción con y sin
+caché y el tiempo de arranque hasta el estado saludable. Se contrastan
+una variante multietapa y una de una sola etapa.
+
+\paragraph{Hipótesis de tamaño.}
+Se esperaba que la imagen multietapa fuera al menos un 25\,\% más pequeña que la imagen de una sola etapa. La etapa final incluiría la aplicación y los componentes necesarios para
+ejecutarla. La imagen de una sola etapa conservaría también las
+herramientas de compilación.
