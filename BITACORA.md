@@ -10,6 +10,30 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
 - Evidencias o commits relacionados:
 - Próximo paso:
 
+## Sesión 0 — Inicialización y organización del repositorio
+
+- Fecha y hora: 07/12/2026, 21:30 23:01.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Creación e inicialización del repositorio público destinado a la práctica experimental de la Unidad 2.
+  - Organización de la estructura de directorios de acuerdo con los entregables solicitados en la guía de la actividad.
+  - Preparación del reparto de responsabilidades entre los cuatro integrantes del equipo.
+  - Creación de los directorios destinados al código fuente, infraestructura, experimentos, datos crudos, análisis y evidencias.
+  - Preparación de la estructura inicial del informe LaTeX, incluyendo la carátula, las secciones requeridas por la rúbrica y las bibliografías individuales.
+  - Incorporación de plantillas para los aportes individuales y las declaraciones de uso de inteligencia artificial.
+  - Creación del README principal, la bitácora del equipo y el documento temporal de coordinación técnica.
+  - Incorporación de reglas iniciales de exclusión mediante `.gitignore`.
+  - Publicación de la estructura base para permitir el desarrollo paralelo de los integrantes.
+- Problemas encontrados y solución:
+  - No se dispone de un registro contemporáneo de incidencias durante esta sesión.
+- Evidencias o commits relacionados:
+  - [Commit inicial del repositorio](https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/49feb6f975373dee085bd63603c52794652a30f4).
+  - [Reparto de responsabilidades](REPARTO.md).
+  - [Estructura del informe](docs/main.tex).
+  - [README del proyecto](README.md).
+  - Commit: `49feb6f` — Add files via upload.
+- Próximo paso: recuperar los antecedentes del PFC, integrar la implementación del microservicio y desarrollar los experimentos según las responsabilidades asignadas.
+
 ## Sesión 1 — Preparación del experimento B3
 - Fecha y hora: 08/12/2026, registro a las 00:24 
 - Integrantes presentes: Nixon Piguave Montaño.
@@ -111,7 +135,7 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
 - Evidencias o commits relacionados:
   - [README principal](README.md).
   - [Reparto de responsabilidades](REPARTO.md).
-  - [Configuración de integración](CONFIGURACION-PENDIENTE.md).
+  - [Configuración de integración (versión histórica)](https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/blob/fcc202e1c2ef886104781d5a58203c7b6f24f55d/CONFIGURACION-PENDIENTE.md).  
   - [Documentación del microservicio](src/servicio-reservas/README.md).
   - [Contexto del informe](docs/secciones/01-contexto.tex).
   - [Documento principal LaTeX](docs/main.tex).
@@ -309,3 +333,36 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Evidencias de implementación](evidencias/belinda/).
   - Commit: `Documentar trazabilidad e implementacion del microservicio`.
 - Próximo paso: consolidar los aportes individuales, la declaración de uso de inteligencia artificial y actualizar la documentación general del repositorio.
+
+## Sesión 16 — Consolidación documental y cierre de aportes individuales
+
+- Fecha y hora: 11/12/2026, 00:10 - 00:45.
+- Integrantes presentes: Belinda Toaquiza Zambrano.
+- Actividades realizadas:
+  - Revisión del repositorio y verificación de la publicación de los cambios correspondientes a la documentación técnica y bibliográfica.
+  - Consolidación de los aportes individuales mediante la descripción de las actividades desarrolladas y los enlaces a los commits significativos.
+  - Elaboración de la declaración individual de uso de inteligencia artificial, especificando las herramientas utilizadas y su finalidad.
+  - Actualización del README principal con la descripción del proyecto, antecedentes, trazabilidad, tecnologías, estructura del repositorio y requisitos de ejecución.
+  - Documentación de la preparación del entorno desde un clon limpio, configuración de variables de entorno, despliegue mediante Docker Compose y generación de tokens JWT.
+  - Incorporación de instrucciones de validación mediante Postman, compilación Maven, escalado horizontal y verificación de integridad de los datos experimentales.
+  - Consolidación de enlaces a los protocolos, datos, análisis y evidencias de los tres experimentos.
+  - Documentación de la secuencia de compilación LaTeX y de la solución comprobada para los problemas de archivos temporales de Biber en Windows.
+  - Eliminación del documento temporal CONFIGURACION-PENDIENTE.md debido a la consolidación de su información en la documentación vigente.
+  - Actualización del enlace histórico al documento de coordinación técnica en la bitácora, conservando su trazabilidad.
+  - Incorporación retrospectiva del registro correspondiente al commit inicial del repositorio, utilizando los datos verificables del historial de Git.
+  - Compilación local y revisión de las secciones individuales del informe.
+  - Identificación de los entregables grupales pendientes para su consolidación definitiva.
+- Problemas encontrados y solución:
+  - El documento temporal de coordinación contenía tareas que ya habían sido completadas. Se eliminó para evitar duplicidad e información desactualizada.
+  - Se identificó una referencia histórica al documento eliminado dentro de la bitácora. Se sustituyó por un enlace permanente a la revisión correspondiente de GitHub.
+  - El commit inicial no contaba con un registro específico en la bitácora. Se incorporó la sesión 0 como registro retrospectivo.
+- Evidencias o commits relacionados:
+  - [Aportes individuales](docs/secciones/aportes/belinda.tex).
+  - [Declaración de uso de IA](docs/secciones/ia/belinda.tex).
+  - [README principal](README.md).
+  - [Documentación técnica del microservicio](src/servicio-reservas/README.md).
+  - [Documentación y validación del API](docs/api/README.md).
+  - [Evidencias individuales](evidencias/belinda/).
+  - [Historial de commits](https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commits/main/).
+  - Commit: `Consolidar aportes individuales y documentacion final del proyecto`.
+- Próximo paso: coordinación con los integrantes para la revisión grupal, consolidación de los resultados experimentales, video de respaldo, compilación definitiva del informe y preparación de la entrega en el SGA.
