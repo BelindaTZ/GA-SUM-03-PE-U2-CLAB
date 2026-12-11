@@ -6,6 +6,9 @@ del 25\,\% previsto. La diferencia es consistente con la composición de
 ambas imágenes. La multietapa conserva el JAR, el JRE y las dependencias
 de ejecución. La variante de una etapa conserva además el JDK y los
 archivos producidos o descargados durante la compilación.
+Estudios empíricos han documentado que las decisiones del Dockerfile
+pueden afectar el tamaño de las imágenes y los tiempos de construcción
+\cite{rosa2024dockerfile,durieux2024images}.
 
 \paragraph{Interpretación de los tiempos.}
 La multietapa registró menores tiempos medios de construcción en estas
