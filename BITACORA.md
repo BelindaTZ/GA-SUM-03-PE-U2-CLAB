@@ -238,3 +238,18 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
 - Resultado: rendimiento mediano de 937.836 solicitudes/s con una réplica y 493.964 con tres; p95 mediano de 35.021 ms y 76.393 ms, respectivamente; cero errores en las seis ejecuciones. La hipótesis no se cumplió.
 - Evidencias y datos: [seis ejecuciones y hashes](data/b3/), [análisis reproducible](analysis/b3/resultados/), [capturas propias](evidencias/nixon/).
 - Próximo paso: preparar la demostración de B3.
+
+## Sesión 13 — Script y mediciones del experimento B2
+- Fecha y hora: 10/12/2026, 18:53 – 20:20
+- Integrantes presentes: Humberto Herrera Barco.
+- Actividades realizadas:
+  - Elaboración de `experimentos/b2/medir_b2.py`: caída de la base de datos con una solicitud por segundo durante 30 s a través del balanceador Nginx, y terminación forzada del proceso Java con `kill -KILL`; el script registra estados de salud, respuestas, tiempos y código de salida, y genera `SHA256SUMS`.
+  - Prueba piloto con una repetición, fuera de `data/`, y medición final con cinco repeticiones por escenario sobre el commit `1dc80ba`... 
+  - Resultados preliminares: las 150 solicitudes durante la caída respondieron 504 a los 15 s; Reservas pasó a `unhealthy` entre 24,0 y 26,7 s y se recuperó entre 5,2 y 9,2 s después de que la base volvió a estar saludable, sin reinicios y con los datos conservados. Tras `kill -KILL`, el contenedor terminó con código 137 y volvió a `healthy` entre 34,9 y 46,6 s.
+- Problemas encontrados y solución:
+  - La creación de la reserva de referencia devolvía 403 porque la imagen de Reservas no se había reconstruido tras el `git pull`; se levantó el sistema con `--build`.
+  - El script se protegió para no sobrescribir CSV existentes y para crear la reserva antes de abrirlos.
+  - `SHA256SUMS` se generó con finales de línea CRLF y no podía verificarse en Linux; se convirtió a LF sin modificar los CSV y se ajustó el script para escribirlo siempre con LF.
+  - Las respuestas 504 se explican porque Nginx corta a los 15 s (`proxy_read_timeout`) mientras el pool de conexiones espera hasta 30 s; se mantiene así para la medición y se analizará en la discusión.
+- Evidencias o commits relacionados: [script B2](experimentos/b2/medir_b2.py), [datos B2](data/b2/), [capturas](evidencias/humberto/).
+- Próximo paso: script de análisis de B2 con tablas y gráficos, y redacción de resultados, discusión y conclusiones de B2.
