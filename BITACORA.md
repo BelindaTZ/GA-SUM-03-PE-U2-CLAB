@@ -366,3 +366,18 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Historial de commits](https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commits/main/).
   - Commit: `Consolidar aportes individuales y documentacion final del proyecto`.
 - Próximo paso: coordinación con los integrantes para la revisión grupal, consolidación de los resultados experimentales, video de respaldo, compilación definitiva del informe y preparación de la entrega en el SGA.
+
+## Sesión 17 — Actualización documental y verificación de datos B3
+
+- Fecha y hora: 11/12/2026, 18:43 - 18:47 (America/Guayaquil, UTC-5).
+- Integrantes presentes: Nixon Piguave Montaño.
+- Actividades realizadas:
+  - Incorporación de los aportes individuales y la declaración de uso de IA en las secciones asignadas del informe.
+  - Actualización de la guía B3 para reflejar la integración verificada con Compose y Nginx, las mediciones ya realizadas y los pasos para repetir el escalado.
+  - Incorporación al manifiesto común de los hashes de los CSV de B2 y verificación de los 13 CSV publicados de B1, B2 y B3.
+- Evidencias o archivos relacionados:
+  - [Aportes individuales](docs/secciones/aportes/nixon.tex).
+  - [Declaración de uso de IA](docs/secciones/ia/nixon.tex).
+  - [Guía B3](experimentos/b3/README.md).
+  - [Manifiesto de integridad de datos](data/SHA256SUMS).
+- Próximo paso: integrar y revisar estos cambios documentales y de integridad en el repositorio compartido.

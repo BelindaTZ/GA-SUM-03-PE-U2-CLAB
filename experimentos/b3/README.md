@@ -23,8 +23,19 @@ Compartir CPU y base de datos puede impedir que se cumplan.
 - Commit integrado estable, sin cambios locales que alteren el experimento.
 
 El argumento `--replicas` etiqueta el escenario: **no crea ni cuenta contenedores**.
-El escalado y la comprobación de distribución se integrarán con la configuración
-real de Compose y Nginx. No ejecutar mediciones oficiales hasta verificar ambos.
+El escalado y la comprobación de distribución se verificaron con Compose y Nginx
+antes de ejecutar las seis mediciones oficiales conservadas en `data/b3/`. Esas
+mediciones se realizaron sobre la revisión `c9efa56`. Para repetirlas, escalar el
+servicio real antes de ejecutar el script y registrar la revisión efectivamente
+desplegada.
+
+Desde la raíz del repositorio, usar una de estas escalas y esperar a que los
+servicios estén saludables antes de cada lote:
+
+```powershell
+docker compose -p clab-b3-nixon --env-file .env -f docker-compose.yml -f docker-compose.scale.yml up -d --wait --scale reservas=1
+docker compose -p clab-b3-nixon --env-file .env -f docker-compose.yml -f docker-compose.scale.yml up -d --wait --scale reservas=3
+```
 
 ## Protocolo
 
@@ -125,8 +136,9 @@ Get-Content SHA256SUMS | ForEach-Object {
 }
 ```
 
-El manifiesto común `data/SHA256SUMS` se consolidará cuando estén disponibles
-los CSV reales de los experimentos, conservando los originales.
+El manifiesto común `data/SHA256SUMS` incluye los CSV publicados de B1, B2 y B3.
+Al incorporar nuevas ejecuciones, verificar sus hashes, añadir sus rutas al
+manifiesto y conservar los CSV originales sin modificaciones.
 
 ## Verificación del script
 
