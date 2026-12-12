@@ -1,2 +1,29 @@
 \subsection{Entorno experimental común}
-\pendiente{Todos; Humberto coordina}{Registrar SO, CPU, RAM, Docker, herramientas, commit y condiciones; distinguir máquinas si difieren.}
+Cada experimento se ejecutó en el equipo de su responsable, con Docker
+Desktop sobre Windows y contenedores Linux \texttt{amd64}. Ningún servicio
+tuvo límites explícitos de CPU o memoria en Compose. La
+Tabla~\ref{tab:entornos} resume los tres entornos.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Entornos de ejecución de los experimentos.}
+\label{tab:entornos}
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+ & B1 (Juliana) & B2 (Humberto) & B3 (Nixon) \\
+\midrule
+Sistema & Windows 26H2 (comp.\ 26300) & Windows 11 Home 10.0.26300 & Windows 11 Pro 10.0.26300 \\
+Procesador & AMD Ryzen 7 7730U & AMD Ryzen 5 7520U & Intel Core i7-8700 \\
+RAM del equipo & No registrada & 15,3\,GiB & 15,9\,GiB \\
+Docker & Desktop 4.84.0, Engine 29.6.2 & Desktop 4.73.1, Engine 29.4.3 & Engine 29.9.3, Compose 5.7.0 \\
+CPU / memoria de Docker & 16 / 7,43\,GiB & 8 / 7,40\,GiB & 12 / 7,71\,GiB \\
+Commit medido & \texttt{e9098c6} & \texttt{1dc80ba} & \texttt{c9efa56} \\
+Herramientas & \texttt{docker build}, \texttt{docker image inspect} & \texttt{medir\_b2.py}, Python 3.13.3 & \texttt{carga.py}, Python 3.11 o superior \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Como los equipos difieren en procesador, número de CPU y versión de
+Docker, los tiempos de un experimento no se comparan con los de otro; cada
+uno se interpreta solo dentro de su propio entorno.
