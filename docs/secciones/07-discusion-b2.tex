@@ -1,2 +1,52 @@
 \subsection{Discusión B2}
-\pendiente{Humberto Herrera Barco}{Contrastar hipótesis, decisión para PFC y amenazas a validez.}
+\paragraph{Contraste de hipótesis.}
+De las cuatro hipótesis, solo se cumplió la recuperación tras restaurar
+la base de datos.
+
+Durante la caída, el cliente nunca recibió el 503 previsto. Las 150
+solicitudes terminaron con 504 a los 15\,s porque el
+\texttt{proxy\_read\_timeout} de Nginx (15\,s) es menor que el tiempo que
+el pool de conexiones Hikari espera por una conexión antes de fallar
+(30\,s por defecto). Reservas sí produce
+\texttt{DEPENDENCIA\_NO\_DISPONIBLE}, pero después de que Nginx ya cerró la
+conexión; el cliente recibe un error del balanceador y no el error de
+dominio que define el contrato.
+
+El paso a \texttt{unhealthy} tardó entre 24,0 y 26,7\,s, no 20\,s o menos.
+La hipótesis supuso fallos inmediatos del healthcheck, pero la
+verificación de salud también espera una conexión a la base, por lo que
+cada intento consume su tiempo límite de 5\,s antes de contarse como
+fallo, además del intervalo de 5\,s entre intentos.
+
+La recuperación tras restaurar la base fue de 5,2 a 9,2\,s, sin reinicios
+y con la reserva conservada: el pool recrea las conexiones y el volumen
+mantiene los datos.
+
+Tras \texttt{kill -KILL}, la política \texttt{unless-stopped} reinició el
+contenedor en las cinco repeticiones (código 137), pero la vuelta a
+\texttt{healthy} tardó entre 34,9 y 46,6\,s. La hipótesis de 30\,s
+subestimó el arranque de Spring Boot en este equipo, que ya rondaba los
+40\,s en el despliegue inicial.
+
+\paragraph{Decisión para el PFC.}
+Se mantiene \texttt{restart: unless-stopped} con \texttt{init: true}, que
+recuperó el servicio en todas las repeticiones, y el volumen de
+PostgreSQL. Se reducirá el tiempo de espera de conexión de Hikari a unos
+3\,s, por debajo del \texttt{proxy\_read\_timeout}, para que el cliente
+reciba el 503 del contrato. Como un reinicio deja el servicio sin
+respuesta unos 40\,s, el PFC necesita al menos dos réplicas detrás del
+balanceador para que la caída de un proceso no interrumpa el servicio.
+
+\paragraph{Amenazas a la validez.}
+\begin{itemize}
+  \item Todo se ejecutó en un solo equipo con Docker Desktop, donde el
+  tiempo de arranque depende de la carga de la máquina.
+  \item Los tiempos tienen una resolución cercana a 1\,s, por la frecuencia
+  de consulta de \texttt{docker inspect}.
+  \item \texttt{docker compose stop} apaga la base de forma ordenada; una
+  falla real (corte de red o caída abrupta) podría comportarse distinto.
+  \item Cinco repeticiones por escenario dan una idea del rango, pero no
+  permiten conclusiones estadísticas fuertes.
+  \item Las solicitudes pasan por Nginx, así que el escenario 1 mide la
+  cadena completa y no solo a Reservas.
+\end{itemize}
