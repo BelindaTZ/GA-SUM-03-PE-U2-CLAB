@@ -1,1 +1,34 @@
-\pendiente{Humberto Herrera Barco}{Registrar contribuciones reales y enlaces a commits propios.}
+Definición del Compose del despliegue: PostgreSQL con un volumen que conserva
+los datos, Portainer, redes separadas (una interna para la base de datos),
+arranque que espera a que la base esté saludable, reinicio automático y
+variables de entorno en \texttt{.env.example}. Además, diagrama de
+contenedores, redes y volúmenes, y explicación del Compose línea por línea.
+
+Hipótesis, protocolo y formato de datos del experimento B2; desarrollo de
+\texttt{medir\_b2.py} para provocar la caída de la base de datos y el cierre
+forzado del proceso Java, y registrar respuestas, estados de salud y tiempos
+de recuperación.
+
+Ejecución de cinco repeticiones por escenario, conservación de los CSV
+originales con su huella SHA-256, análisis reproducible con tablas y figuras,
+y redacción de resultados, discusión y conclusiones de B2. Registro del
+entorno experimental común, dos referencias y evidencias propias del
+despliegue y de B2.
+
+\textbf{Commits principales:}
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/ef8952e}{ef8952e}
+(hipótesis B2);
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/d75ddb4}{d75ddb4}
+(Compose);
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/762952c}{762952c}
+(protocolo B2);
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/81c58b3}{81c58b3}
+(script de medición);
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/2cfcd6a}{2cfcd6a}
+(mediciones y evidencias);
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/d7847bb}{d7847bb}
+(análisis);
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/6e6000c}{6e6000c}
+(diagrama);
+\href{https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/4d97314}{4d97314}
+(entorno).
