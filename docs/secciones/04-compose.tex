@@ -1,2 +1,69 @@
 \subsection{Decisiones de Docker Compose}
-\pendiente{Humberto Herrera Barco}{Explicar fragmentos línea por línea: redes, volumen, salud, dependencias, reinicio, entorno y Portainer.}
+
+El archivo \texttt{docker-compose.yml} se encarga de iniciar tres servicios: \texttt{db-reservas} (PostgreSQL), \texttt{reservas} (el microservicio) y \texttt{portainer} (para el monitoreo). Por su parte, el archivo \texttt{docker-compose.scale.yml} añade Nginx como balanceador para las pruebas B2 y B3.
+
+\paragraph{Base de datos y persistencia.}
+\begin{verbatim}
+  db-reservas:
+    image: postgres:17.12-bookworm
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" ...']
+      interval: 5s
+    volumes:
+      - reservas-datos:/var/lib/postgresql/data
+\end{verbatim}
+\begin{itemize}
+  \item \texttt{image}: se utiliza una versión específica de PostgreSQL en lugar de \texttt{latest}. Así se evita que una actualización cambie el entorno y afecte los resultados al volver a desplegar el sistema.
+
+  \item \texttt{healthcheck}: utiliza \texttt{pg\_isready} para comprobar cada 5\,s si la base de datos acepta conexiones. Se utiliza \texttt{\$\$} para que Compose no intente reemplazar la variable y sea el propio contenedor quien la interprete.
+
+  \item \texttt{volumes}: el volumen \texttt{reservas-datos} permite conservar la información aunque el contenedor se reinicie o se vuelva a crear. Esto también se comprobó durante las pruebas B2, donde la reserva de prueba se mantuvo después de restaurar la base de datos.
+\end{itemize}
+
+\paragraph{Microservicio, arranque y reinicio.}
+\begin{verbatim}
+  reservas:
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db-reservas:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4",
+             "http://127.0.0.1:8082/health"]
+      interval: 5s
+      retries: 3
+      start_period: 90s
+\end{verbatim}
+\begin{itemize}
+  \item \texttt{init: true}: permite que un proceso pequeño se encargue de gestionar las señales y los procesos del contenedor. De esta forma, Java queda como proceso hijo y, si se termina de forma forzada con \texttt{SIGKILL}, Docker puede detectar su salida y aplicar la política de reinicio.
+
+  \item \texttt{restart: unless-stopped}: hace que Docker reinicie el contenedor cuando el proceso termina, excepto cuando se ha detenido manualmente con \texttt{docker stop}.
+
+  \item \texttt{depends\_on} con \texttt{service\_healthy}: evita que Reservas arranque antes de que la base de datos esté lista para aceptar conexiones. No basta con que el contenedor de PostgreSQL esté iniciado.
+
+  \item \texttt{healthcheck}: consulta el endpoint \texttt{/health} de Actuator, que también tiene en cuenta el estado de la base de datos. Si se acumulan tres comprobaciones fallidas, el contenedor pasa a \texttt{unhealthy}. Esta configuración reemplaza la definida en el Dockerfile.
+
+  \item \texttt{start\_period: 90s}: establece un margen suficiente para que Spring Boot termine de iniciar. En este equipo el arranque tarda unos 40\,s, por lo que el valor anterior de 30\,s no era suficiente y el contenedor podía marcarse como \texttt{unhealthy} antes de estar listo.
+
+  \item Reservas no publica sus puertos directamente ni utiliza \texttt{container\_name}. Esto permite crear varias réplicas con \texttt{--scale} para que Nginx distribuya las solicitudes entre ellas.
+\end{itemize}
+
+\paragraph{Redes y configuración.}
+\begin{verbatim}
+networks:
+  clab: {}
+  monitoreo: {}
+  datos-reservas:
+    internal: true
+\end{verbatim}
+\begin{itemize}
+  \item \texttt{datos-reservas} es una red interna que permite la comunicación entre Reservas y PostgreSQL, sin dar acceso directo al exterior a la base de datos.
+
+  \item \texttt{clab} permite la comunicación entre Reservas y Nginx, mientras que \texttt{monitoreo} mantiene a Portainer en una red separada.
+
+  \item Las credenciales y el secreto JWT se guardan en el archivo \texttt{.env}. Además, se utiliza \texttt{\$\{VAR:?mensaje\}} para mostrar un error y detener el despliegue cuando falta alguna variable necesaria.
+
+  \item Portainer solo está disponible desde el propio equipo mediante \texttt{127.0.0.1:9443}. También tiene acceso al socket de Docker para consultar y administrar los contenedores.
+\end{itemize}
