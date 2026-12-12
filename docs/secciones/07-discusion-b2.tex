@@ -1,52 +1,34 @@
+```latex
 \subsection{Discusión B2}
+
 \paragraph{Contraste de hipótesis.}
-De las cuatro hipótesis, solo se cumplió la recuperación tras restaurar
-la base de datos.
+De las cuatro hipótesis planteadas, solo se cumplió la relacionada con la recuperación del servicio después de restaurar la base de datos.
 
-Durante la caída, el cliente nunca recibió el 503 previsto. Las 150
-solicitudes terminaron con 504 a los 15\,s porque el
-\texttt{proxy\_read\_timeout} de Nginx (15\,s) es menor que el tiempo que
-el pool de conexiones Hikari espera por una conexión antes de fallar
-(30\,s por defecto). Reservas sí produce
-\texttt{DEPENDENCIA\_NO\_DISPONIBLE}, pero después de que Nginx ya cerró la
-conexión; el cliente recibe un error del balanceador y no el error de
-dominio que define el contrato.
+Durante la caída de la base de datos, el cliente no recibió el error 503 que se esperaba. Las 150 solicitudes terminaron con un error 504 después de 15\,s. Esto ocurrió porque Nginx deja de esperar a los 15 segundos, mientras que Reservas puede tardar hasta 30 segundos en darse cuenta de que no puede conectarse a la base de datos (valor por defecto de HikariCP, ya que \texttt{application.properties} no lo modifica). Por eso, aunque Reservas sí genera el error \texttt{DEPENDENCIA\_NO\_DISPONIBLE}, este llega demasiado tarde y el cliente termina recibiendo el error de Nginx.
 
-El paso a \texttt{unhealthy} tardó entre 24,0 y 26,7\,s, no 20\,s o menos.
-La hipótesis supuso fallos inmediatos del healthcheck, pero la
-verificación de salud también espera una conexión a la base, por lo que
-cada intento consume su tiempo límite de 5\,s antes de contarse como
-fallo, además del intervalo de 5\,s entre intentos.
+En cambio, el contenedor tardó entre 24,0 y 26,7\,s en pasar al estado \texttt{unhealthy}, superando los 20\,s que se habían establecido en la hipótesis. Una posible causa es que cada comprobación de salud también espera una respuesta de la base de datos. Como resultado, cada intento puede tardar hasta 5\,s en fallar, además de los otros 5\,s que hay entre una comprobación y otra.
 
-La recuperación tras restaurar la base fue de 5,2 a 9,2\,s, sin reinicios
-y con la reserva conservada: el pool recrea las conexiones y el volumen
-mantiene los datos.
+En cuanto a la recuperación, los resultados fueron los esperados. Después de restaurar la base de datos, el servicio volvió a funcionar en un tiempo de entre 5,2 y 9,2\,s, sin necesidad de reiniciar el contenedor y conservando la reserva creada. Esto indica que la conexión con la base de datos se restablece automáticamente y que los datos se mantienen gracias al volumen de PostgreSQL.
 
-Tras \texttt{kill -KILL}, la política \texttt{unless-stopped} reinició el
-contenedor en las cinco repeticiones (código 137), pero la vuelta a
-\texttt{healthy} tardó entre 34,9 y 46,6\,s. La hipótesis de 30\,s
-subestimó el arranque de Spring Boot en este equipo, que ya rondaba los
-40\,s en el despliegue inicial.
+En el segundo escenario, después de finalizar el proceso de Java con \texttt{kill -KILL}, Docker reinició el contenedor en las cinco repeticiones, utilizando la política \texttt{unless-stopped}. Sin embargo, el servicio tardó entre 34,9 y 46,6\,s en volver al estado \texttt{healthy}. No se cumplió la hipótesis de los 30\,s. La principal razón es que Spring Boot necesita más tiempo para iniciar en este equipo, algo que ya se había observado durante el primer despliegue (Spring Boot tardó 39,7\,s en iniciar).
 
 \paragraph{Decisión para el PFC.}
-Se mantiene \texttt{restart: unless-stopped} con \texttt{init: true}, que
-recuperó el servicio en todas las repeticiones, y el volumen de
-PostgreSQL. Se reducirá el tiempo de espera de conexión de Hikari a unos
-3\,s, por debajo del \texttt{proxy\_read\_timeout}, para que el cliente
-reciba el 503 del contrato. Como un reinicio deja el servicio sin
-respuesta unos 40\,s, el PFC necesita al menos dos réplicas detrás del
-balanceador para que la caída de un proceso no interrumpa el servicio.
+Se mantendrá la configuración \texttt{restart: unless-stopped} junto con \texttt{init: true}, ya que permitió recuperar el servicio en todas las pruebas. También se conservará el volumen de PostgreSQL para evitar la pérdida de información.
+
+Además, se reducirá el tiempo de espera de las conexiones de Hikari a unos 3\,s. De esta manera, Reservas podrá detectar más rápido cuando la base de datos no está disponible y responder con el error 503 antes de que Nginx cierre la conexión.
+
+Así, como las pruebas mostraron que un reinicio puede dejar el servicio sin responder durante unos 40\,s, se considera necesario utilizar al menos dos réplicas de Reservas detrás del balanceador. Si una deja de funcionar, la otra podrá seguir atendiendo las solicitudes.
 
 \paragraph{Amenazas a la validez.}
 \begin{itemize}
-  \item Todo se ejecutó en un solo equipo con Docker Desktop, donde el
-  tiempo de arranque depende de la carga de la máquina.
-  \item Los tiempos tienen una resolución cercana a 1\,s, por la frecuencia
-  de consulta de \texttt{docker inspect}.
-  \item \texttt{docker compose stop} apaga la base de forma ordenada; una
-  falla real (corte de red o caída abrupta) podría comportarse distinto.
-  \item Cinco repeticiones por escenario dan una idea del rango, pero no
-  permiten conclusiones estadísticas fuertes.
-  \item Las solicitudes pasan por Nginx, así que el escenario 1 mide la
-  cadena completa y no solo a Reservas.
+  \item Las pruebas se realizaron en un solo equipo con Docker Desktop, por lo que los tiempos de respuesta y arranque pueden variar dependiendo de la carga de la máquina.
+
+  \item Los tiempos registrados tienen una precisión aproximada de 1\,s, debido a que el estado de los contenedores se consultó aproximadamente cada segundo.
+
+  \item El comando \texttt{docker compose stop} apaga la base de datos de forma ordenada. Una situación real, como un corte de red o una caída inesperada, podría producir resultados diferentes.
+
+  \item Se realizaron cinco repeticiones por escenario. Esto permite observar cómo se comporta el sistema, aunque no es suficiente para obtener conclusiones estadísticas definitivas.
+
+  \item Todas las solicitudes pasaron por Nginx, por lo que en el primer escenario se evaluó el funcionamiento de toda la comunicación entre el cliente, el balanceador y Reservas, y no únicamente el comportamiento del servicio.
 \end{itemize}
+```
