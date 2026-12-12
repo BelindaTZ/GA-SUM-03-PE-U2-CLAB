@@ -1,1 +1,2 @@
 data/b2/*.csv -text
+Add-Content -Path .gitattributes -Value "analysis/b2/resultados/*.tex -text"

@@ -1,0 +1,13 @@
+\begin{center}
+\small
+\begin{tabular}{p{0.36\linewidth}p{0.42\linewidth}c}
+\toprule
+Hipótesis & Resultado medido & ¿Se cumple? \\
+\midrule
+Respuesta 503 con \texttt{DEPENDENCIA\_NO\_DISPONIBLE} durante la caída & 150 con HTTP 504 de 150; latencia mediana 15{,}0\,s & no \\
+\texttt{unhealthy} en $\leq 20$\,s & 24{,}0 a 26{,}7\,s (mediana 24{,}7\,s) & no \\
+\texttt{healthy} en $\leq 20$\,s tras restaurar la base, sin reinicio y con datos & 5{,}2 a 9{,}2\,s; 0 reinicios; datos conservados en 5/5 & sí \\
+\texttt{healthy} en $\leq 30$\,s tras \texttt{kill -KILL} & 34{,}9 a 46{,}6\,s (mediana 39{,}9\,s); código de salida 137 & no \\
+\bottomrule
+\end{tabular}
+\end{center}
