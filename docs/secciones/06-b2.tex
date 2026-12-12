@@ -1,2 +1,40 @@
 \subsection{Resultados B2}
-\pendiente{Humberto Herrera Barco}{Insertar tablas y gráficos generados por script; reportar códigos, mensajes, salud y tiempos.}
+Las tablas y figuras se generan con \texttt{analysis/b2/analizar.py} a
+partir de los CSV de \texttt{data/b2}, después de verificar su
+\texttt{SHA256SUMS}. Cada escenario se ejecutó cinco veces sobre el
+commit \texttt{1dc80ba}, con una réplica de Reservas detrás del
+balanceador Nginx.
+
+\paragraph{Escenario 1: caída de la base de datos.}
+En las cinco repeticiones se enviaron 30 solicitudes por repetición; las
+150 respondieron HTTP 504 a los 15\,s y ninguna obtuvo 2xx. Reservas pasó
+a \texttt{unhealthy} entre 24,0 y 26,7\,s después de detener la base, y
+volvió a \texttt{healthy} entre 5,2 y 9,2\,s después de que la base
+quedó saludable, sin reinicios del contenedor. La reserva creada antes de
+las pruebas siguió disponible en todas las repeticiones.
+\input{../analysis/b2/resultados/tabla_caida.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{../analysis/b2/resultados/latencias_caida.pdf}
+\caption{Tiempo de respuesta de cada solicitud durante la caída de la
+base de datos. La línea discontinua marca el \texttt{proxy\_read\_timeout}
+de Nginx.}
+\end{figure}
+
+\paragraph{Escenario 2: terminación forzada del proceso Java.}
+En las cinco repeticiones el contenedor terminó con código 137, Docker lo
+reinició una vez por repetición y Reservas volvió a \texttt{healthy}
+entre 34,9 y 46,6\,s después de la señal. El contador de reinicios parte
+de 1 porque incluye la prueba piloto previa.
+\input{../analysis/b2/resultados/tabla_reinicio.tex}
+
+\paragraph{Contraste con la hipótesis.}
+\input{../analysis/b2/resultados/hipotesis.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../analysis/b2/resultados/tiempos.pdf}
+\caption{Tiempos de B2 por repetición. Barras: medianas; puntos:
+repeticiones; línea discontinua: umbral de la hipótesis.}
+\end{figure}
