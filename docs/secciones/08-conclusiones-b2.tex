@@ -1,2 +1,10 @@
 \subsection{Conclusiones B2}
-\pendiente{Humberto Herrera Barco}{Redactar conclusiones cuantificadas con mediciones reales.}
+\begin{itemize}
+  \item Cuando se detuvo la base de datos, las 150 solicitudes recibieron un error HTTP 504 después de 15\,s. Ninguna recibió el 503 esperado, ya que Nginx deja de esperar antes de que HikariCP agote su tiempo de espera de 30\,s.
+
+  \item Reservas tardó entre 24,0 y 26,7\,s en pasar al estado \texttt{unhealthy} después de la caída de la base de datos, superando los 20\,s que se habían planteado inicialmente.
+
+  \item Después de restaurar la base de datos, Reservas volvió al estado \texttt{healthy} en un tiempo de entre 5,2 y 9,2\,s. No fue necesario reiniciar el contenedor y la reserva de prueba se conservó en las cinco repeticiones.
+
+  \item Al finalizar el proceso de Java con \texttt{kill -KILL} (código de salida 137), Docker reinició el contenedor en las cinco repeticiones gracias a la política \texttt{unless-stopped}. Sin embargo, el servicio tardó entre 34,9 y 46,6\,s en volver al estado \texttt{healthy}, superando los 30\,s previstos.
+\end{itemize}
