@@ -1,2 +1,20 @@
 \subsection{Arquitectura desplegada}
-\pendiente{Humberto Herrera Barco}{Insertar el diagrama real de contenedores, redes y volúmenes. Explicar su relación con la arquitectura E2 y la integración de Reservas y Agenda, PostgreSQL, Portainer y la infraestructura de balanceo.}
+
+En la Figura~\ref{fig:arquitectura} se muestra cómo están organizados los contenedores, las redes y los volúmenes utilizados en los archivos \texttt{docker-compose.yml} y \texttt{docker-compose.scale.yml}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figuras/arquitectura_Docker_Compose.png}
+\caption{Distribución de los contenedores, redes y volúmenes del despliegue.}
+\label{fig:arquitectura}
+\end{figure}
+
+Las solicitudes del cliente llegan primero a Nginx, que está disponible en \texttt{127.0.0.1:8080}. Desde allí, se distribuyen entre las réplicas de Reservas mediante la red \texttt{clab}. Reservas también está conectado a \texttt{datos-reservas}, una red interna que le permite comunicarse con PostgreSQL sin exponer la base de datos al exterior ni a Nginx.
+
+Por su parte, Portainer utiliza la red \texttt{monitoreo} y accede a los contenedores mediante el socket de Docker del equipo anfitrión. Para conservar la información, se utilizan los volúmenes \texttt{reservas-datos} y \texttt{portainer-datos}, que mantienen los datos aunque los contenedores se reinicien.
+
+\paragraph{Relación con la entrega 2.}
+
+En la entrega 2 del PFC se había planteado una arquitectura con cuatro servicios: Identidad, Laboratorios, Reservas y API Gateway. Cada uno contaba con su propia base de datos y una red interna. En esta práctica se trabaja únicamente con Reservas, pero se mantiene la idea de que cada servicio tenga su propia base de datos y que esta no quede expuesta directamente.
+
+Los demás componentes se reemplazaron por alternativas más sencillas para este despliegue. El API Gateway fue sustituido por Nginx, que se encarga de distribuir las solicitudes entre las réplicas. La emisión de tokens, que antes correspondía a Identidad, se maneja mediante JWT firmados con un secreto compartido y validados directamente en Reservas. Finalmente, la información del catálogo de Laboratorios se reemplazó por datos iniciales que se cargan en la base de Reservas mediante Flyway.
