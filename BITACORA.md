@@ -381,3 +381,19 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Guía B3](experimentos/b3/README.md).
   - [Manifiesto de integridad de datos](data/SHA256SUMS).
 - Próximo paso: integrar y revisar estos cambios documentales y de integridad en el repositorio compartido.
+
+## Sesión 18 — Medición final y evidencias de B1
+
+- Fechas: 10 y 11 de diciembre de 2026 (America/Guayaquil, UTC-5).
+- Responsable: Juliana Emanuel Pino.
+- Actividades realizadas:
+  - El 10 de diciembre se probó el arranque de ambas imágenes de Reservas con PostgreSQL en un entorno aislado. Luego se midieron el tamaño de la imagen, la compilación sin caché, la reconstrucción con caché y el arranque hasta el estado saludable con el commit e9098c6.
+  - Se obtuvieron tres mediciones válidas por variante. La tabla y la gráfica se generaron a partir de esas seis filas. La reducción media de tamaño por pares fue del 64,13 %.
+  - El 11 de diciembre, a las 20:17, se registró en una captura el tamaño en bytes de ambas imágenes de la primera repetición y se cotejó con el CSV de la ejecución.
+- Problemas encontrados y solución:
+  - La tercera compilación de una sola etapa y su primer reintento fallaron al resolver dependencias de Maven Central. Se conservaron los intentos fallidos en los CSV originales y se completó la repetición con el mismo commit y una instancia aislada de PostgreSQL iniciada de nuevo. Se registraron las sumas SHA-256 de los archivos originales.
+- Evidencias o commits relacionados:
+  - [Datos originales y sumas SHA-256](https://github.com/BelindaTZ/GA-SUM-03-PE-U2-CLAB/commit/c239893).
+  - [Análisis final de B1](analysis/b1/resultados-final-20261210/resumen.md).
+  - [Captura de tamaños](evidencias/juliana/b1-tamano-imagenes.png).
+- Próximo paso: revisión grupal del informe y preparación de la demostración.
