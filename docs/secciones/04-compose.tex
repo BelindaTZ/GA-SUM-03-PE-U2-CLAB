@@ -1,3 +1,4 @@
+\sloppy
 \subsection{Decisiones de Docker Compose}
 
 El archivo \texttt{docker-compose.yml} se encarga de iniciar tres servicios: \texttt{db-reservas} (PostgreSQL), \texttt{reservas} (el microservicio) y \texttt{portainer} (para el monitoreo). Por su parte, el archivo \texttt{docker-compose.scale.yml} añade Nginx como balanceador para las pruebas B2 y B3.
@@ -39,7 +40,7 @@ El archivo \texttt{docker-compose.yml} se encarga de iniciar tres servicios: \te
 \begin{itemize}
   \item \texttt{init: true}: permite que un proceso pequeño se encargue de gestionar las señales y los procesos del contenedor. De esta forma, Java queda como proceso hijo y, si se termina de forma forzada con \texttt{SIGKILL}, Docker puede detectar su salida y aplicar la política de reinicio.
 
-  \item \texttt{restart: unless-stopped}: hace que Docker reinicie el contenedor cuando el proceso termina, excepto cuando se ha detenido manualmente con \texttt{docker stop}.
+  \item \texttt{restart: unless-stopped}: hace que Docker reinicie el contenedor cuando el proceso termina, excepto cuando se ha detenido manualmente con \texttt{docker stop}~\cite{humberto2026dockerrestart}.
 
   \item \texttt{depends\_on} con \texttt{service\_healthy}: evita que Reservas arranque antes de que la base de datos esté lista para aceptar conexiones. No basta con que el contenedor de PostgreSQL esté iniciado.
 
@@ -67,3 +68,4 @@ networks:
 
   \item Portainer solo está disponible desde el propio equipo mediante \texttt{127.0.0.1:9443}. También tiene acceso al socket de Docker para consultar y administrar los contenedores.
 \end{itemize}
+\fussy

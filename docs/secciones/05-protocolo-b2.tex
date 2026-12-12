@@ -7,8 +7,8 @@ Las solicitudes se realizan a través del balanceador Nginx, disponible en
 \texttt{127.0.0.1:8080}, ya que el microservicio de Reservas no expone
 puertos directamente al anfitrión.
 
-Antes de iniciar las mediciones, se obtiene un JWT de prueba desde el
-servicio de Identidad y se registra una reserva mediante
+Antes de iniciar las mediciones, se genera un JWT de prueba con
+\texttt{scripts/generar-token.ps1} y se registra una reserva mediante
 \texttt{POST /api/v1/reservas}. El identificador generado se utiliza
 durante las pruebas para consultar la misma reserva y verificar que
 sus datos permanezcan disponibles después de los fallos.

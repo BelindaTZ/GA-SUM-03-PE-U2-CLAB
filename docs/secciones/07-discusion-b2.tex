@@ -1,8 +1,7 @@
-```latex
 \subsection{Discusión B2}
 
 \paragraph{Contraste de hipótesis.}
-De las cuatro hipótesis planteadas, solo se cumplió la relacionada con la recuperación del servicio después de restaurar la base de datos.
+Provocar fallos de forma controlada permite comprobar si los mecanismos que deben detectarlos y corregirlos funcionan realmente~\cite{humberto2022tolerancia}. De las cuatro hipótesis planteadas, solo se cumplió la relacionada con la recuperación del servicio después de restaurar la base de datos.
 
 Durante la caída de la base de datos, el cliente no recibió el error 503 que se esperaba. Las 150 solicitudes terminaron con un error 504 después de 15\,s. Esto ocurrió porque Nginx deja de esperar a los 15 segundos, mientras que Reservas puede tardar hasta 30 segundos en darse cuenta de que no puede conectarse a la base de datos (valor por defecto de HikariCP, ya que \texttt{application.properties} no lo modifica). Por eso, aunque Reservas sí genera el error \texttt{DEPENDENCIA\_NO\_DISPONIBLE}, este llega demasiado tarde y el cliente termina recibiendo el error de Nginx.
 
@@ -31,4 +30,3 @@ Así, como las pruebas mostraron que un reinicio puede dejar el servicio sin res
 
   \item Todas las solicitudes pasaron por Nginx, por lo que en el primer escenario se evaluó el funcionamiento de toda la comunicación entre el cliente, el balanceador y Reservas, y no únicamente el comportamiento del servicio.
 \end{itemize}
-```
