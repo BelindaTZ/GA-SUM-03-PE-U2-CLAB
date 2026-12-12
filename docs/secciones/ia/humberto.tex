@@ -1,1 +1,20 @@
-\pendiente{Humberto Herrera Barco}{Declarar herramientas de IA utilizadas, finalidad, revisión humana y alcance; indicar si no se utilizaron.}
+\subsection{Humberto Herrera Barco}
+\textbf{Herramientas utilizadas:} Claude (Anthropic, modelo Claude Opus 5.5).
+
+\textbf{Qué hice con Claude:}
+\begin{itemize}
+  \item Un primer borrador del \texttt{docker-compose.yml} y del
+  \texttt{.env.example}, partiendo del Compose de la entrega 2, que después
+  ajusté a la base de Reservas del repositorio.
+  \item La redacción de los scripts \texttt{experimentos/b2/medir\_b2.py} y
+  \texttt{analysis/b2/analizar.py}, que revisé y ejecuté en mi equipo.
+  \item Ayudó a detectar problemas durante la integración, como una imagen
+  que no se había reconstruido y por eso devolvía respuestas 403, y finales
+  de línea que impedían comprobar \texttt{SHA256SUMS}.
+\end{itemize}
+
+\textbf{Verificación:} ejecuté personalmente el despliegue y las diez
+repeticiones de B2 en mi equipo; los CSV vienen de esas ejecuciones y se
+verificaron con \texttt{SHA256SUMS}. Comparé las cifras del informe con las
+tablas que genera el script, revisé cada referencia en su fuente y puedo
+explicar en la demostración cada línea del Compose y del script de medición.
