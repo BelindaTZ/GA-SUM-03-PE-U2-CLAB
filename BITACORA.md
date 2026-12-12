@@ -268,7 +268,7 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
 - Integrantes presentes: Humberto Herrera Barco.
 - Actividades realizadas:
   - Elaboración de `experimentos/b2/medir_b2.py`: caída de la base de datos con una solicitud por segundo durante 30 s a través del balanceador Nginx, y terminación forzada del proceso Java con `kill -KILL`; el script registra estados de salud, respuestas, tiempos y código de salida, y genera `SHA256SUMS`.
-  - Prueba piloto con una repetición, fuera de `data/`, y medición final con cinco repeticiones por escenario sobre el commit `1dc80ba`... 
+  - Prueba piloto con una repetición, fuera de `data/`, y medición final con cinco repeticiones por escenario sobre el commit `1dc80ba`
   - Resultados preliminares: las 150 solicitudes durante la caída respondieron 504 a los 15 s; Reservas pasó a `unhealthy` entre 24,0 y 26,7 s y se recuperó entre 5,2 y 9,2 s después de que la base volvió a estar saludable, sin reinicios y con los datos conservados. Tras `kill -KILL`, el contenedor terminó con código 137 y volvió a `healthy` entre 34,9 y 46,6 s.
 - Problemas encontrados y solución:
   - La creación de la reserva de referencia devolvía 403 porque la imagen de Reservas no se había reconstruido tras el `git pull`; se levantó el sistema con `--build`.
@@ -397,3 +397,17 @@ Responsables: todos. Añadir una entrada por sesión real, sin inventar fechas, 
   - [Análisis final de B1](analysis/b1/resultados-final-20261210/resumen.md).
   - [Captura de tamaños](evidencias/juliana/b1-tamano-imagenes.png).
 - Próximo paso: revisión grupal del informe y preparación de la demostración.
+
+## Sesión 19 — Análisis de B2 y documentación de Compose y arquitectura
+- Fecha y hora: 11/12/2026, 19:30 – 23:40
+- Integrantes presentes: Humberto Herrera Barco.
+- Actividades realizadas:
+  - Script `analysis/b2/analizar.py`: verifica `SHA256SUMS` y genera las tablas, los gráficos y el contraste de hipótesis de B2.
+  - Redacción de resultados, discusión y conclusiones de B2; explicación del Compose línea por línea; arquitectura desplegada con su diagrama en draw.io; README de B2; entorno experimental común; aportes y declaración de IA.
+  - Incorporación y cita de dos referencias, una de IEEE Access con DOI y la documentación oficial de Docker.
+- Problemas encontrados y solución:
+  - Git convertía los CSV de B2 a finales LF al hacer commit y su `SHA256SUMS` fallaba al verificarse desde un clon; se agregó `.gitattributes` para conservar los bytes originales.
+  - Se subió por error un borrador sin modificar de la discusión de B2 (`4eb5f7b`); se reescribió en `92e57b1` y se declaró en la sección de IA.
+  - Se corrigieron desbordes en la sección del Compose y la mención incorrecta al servicio de Identidad en el protocolo.
+- Evidencias o commits relacionados: [análisis B2](analysis/b2/), [diagrama](docs/figuras/), [informe](docs/secciones/).
+- Próximo paso: compilación final del informe desde un clon limpio, verificación de los SHA de B1, B2 y B3 con el equipo, video y preparación de la demostración.
